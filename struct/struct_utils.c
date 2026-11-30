@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   struct_utils.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/27 11:28:16 by username         #+#    #+#              */
-/*   Updated: 2026/11/30 13:14:20 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   struct_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/11/30 15:31:17 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,15 +49,5 @@ t_stack	*last_node(t_stack *lst)
 	temp = lst;
 	while (temp->next)
 		temp = temp->next;
-	return (temp);
-}
-
-t_stack	*first_node(t_stack *lst)
-{
-	t_stack	*temp;
-
-	temp = lst;
-	while (temp->prev)
-		temp = temp->prev;
 	return (temp);
 }
