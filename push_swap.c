@@ -16,8 +16,8 @@ double	compute_disorder(t_stack *a)
 {
 	t_stack	*i;
 	t_stack	*j;
-	long	mistakes;
-	long	total_pairs;
+	int 	mistakes;
+	int 	total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
