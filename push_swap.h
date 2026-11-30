@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/11/30 16:53:07 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:23:28 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ typedef struct s_stack
 {
 	int		value;
 	int		size;
-	void	*next;
-	void	*prev;
+	t_stack	*next;
+	t_stack	*prev;
 }	t_stack;
 
 t_stack	*last_node(t_stack *lst);
