@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 17:14:24 by tbiais-l         #+#    #+#              */
-/*   Updated: 2026/11/27 10:44:41 by tbiais-l        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/11/30 15:47:48 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,24 @@ typedef struct s_stack
 	void	*next;
 	void	*prev;
 }	t_stack;
+
+t_stack	*last_node(t_stack *lst);
+void	add_back(t_stack *node, t_stack *lst);
+t_stack	*first_node(t_stack *lst);
+void	del_node(t_stack *node);
+void	add_front(t_stack *node, t_stack *lst);
+size_t	struct_len(t_stack *lst);
+t_stack	*new_node(int value);
+void	pa(t_stack **lsta, t_stack **lstb);
+void	pb(t_stack **lsta, t_stack **lstb);
+void	sa(t_stack **lst);
+void	sb(t_stack **lst);
+void	ss(t_stack **lsta, t_stack **lstb);
+void	ra(t_stack **lst);
+void	rb(t_stack **lst);
+void	rr(t_stack **lsta, t_stack **lstb);
+void	rra(t_stack **lst);
+void	rrb(t_stack **lst);
+void	rrr(t_stack **lsta, t_stack **lstb);
 
 #endif
