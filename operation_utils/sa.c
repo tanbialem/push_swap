@@ -6,8 +6,12 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:32 by username          #+#    #+#             */
-/*   Updated: 2026/11/30 11:13:33 by jquer            ###   ########.fr       */
+/*   Updated: 2026/11/30 15:31:05 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+void	sa(t_stack **lsta, t_stack **lstb)
+{
+}
