@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   struct_utils.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/11/27 15:53:22 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   struct_utils.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/27 11:28:16 by username         #+#    #+#              */
+/*   Updated: 2026/11/30 12:32:07 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,18 @@ void	add_back(t_stack *node, t_stack *lst)
 
 t_stack	*last_node(t_stack *lst)
 {
-	t_stack	*temp;
+	if (!lst)
+		return (NULL);
+	while (lst->next)
+		lst = lst->next;
+	return (lst);
+}
 
-	temp = lst;
-	while (temp->next)
-		temp = temp->next;
-	return (temp);
+t_stack	*first_node(t_stack *lst)
+{
+	if (!lst)
+		return (NULL);
+	while (lst->prev)
+		lst = lst->prev;
+	return (lst);
 }
