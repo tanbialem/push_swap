@@ -3,15 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   sb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:35 by username          #+#    #+#             */
-/*   Updated: 2026/11/30 15:31:15 by jquer            ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:35 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/01 13:16:41 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	sb(t_stack **lsta, t_stack **lstb)
+void	sb(t_stack *lstb)
 {
+	t_stack	*temp;
+
+	if (!lstb || !(lstb)->next)
+		return ;
+	temp = lstb->next;
+	lstb->next = temp->next;
+	if (temp->next)
+		temp->next->prev = lstb;
+	temp->prev = NULL;
+	temp->next = lstb;
+	lstb->prev = temp;
+	ft_printf("sb\n");
 }
