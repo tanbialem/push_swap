@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:28 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/01 13:59:04 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:01:05 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,6 @@ void	rrr(t_stack *lsta, t_stack *lstb)
 	last_node(lsta)->prev->next = NULL;
 	node->prev = NULL;
 	add_front(node, lsta);
-	if (!lstb || !lstb->next)
-		return ;
-	node = last_node(lstb);
-	last_node(lstb)->prev->next = NULL;
-	node->prev = NULL;
-	add_front(node, lstb);
 	if (!lstb || !lstb->next)
 		return ;
 	node = last_node(lstb);

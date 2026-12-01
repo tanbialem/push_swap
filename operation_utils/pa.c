@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:12:30 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/11/30 16:56:40 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:03:18 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	pa(t_stack *lsta, t_stack *lstb)
 {
 	t_stack	*node;
 
-	if (!lsta || !lstb || !lstb)
+	if (!lsta || !lstb || !((lstb)->next))
 		return ;
 	node = lstb;
 	lstb = node->next;
