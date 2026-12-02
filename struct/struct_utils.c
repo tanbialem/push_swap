@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/01 14:25:32 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:51:23 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_stack	*new_node(int value)
 	return (node);
 }
 
-void	del_node(t_stack **node)
+void	del_node(t_stack *node)
 {
 	node->next = NULL;
 	node->prev = NULL;
