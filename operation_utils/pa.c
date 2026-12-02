@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:12:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 08:53:51 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/02 08:53:57 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,3 @@ void	pa(t_stack *lsta, t_stack *lstb)
 	lsta = node;
 	ft_printf("pa\n");
 }
->> >> >> > main
