@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 08:52:06 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:54:30 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ double	compute_disorder(t_stack *a)
 {
 	t_stack	*i;
 	t_stack	*j;
-	int 	mistakes;
-	int 	total_pairs;
+	int		mistakes;
+	int		total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
@@ -36,9 +36,8 @@ double	compute_disorder(t_stack *a)
 	}
 	if (total_pairs == 0)
 		return (0.0);
-	return ((double)mistakes / (double)total_pairs);
+	return ((double) mistakes / (double) total_pairs);
 }
-
 
 int	main(void)
 {
