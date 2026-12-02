@@ -44,6 +44,7 @@ void	rra(t_stack **lst);
 void	rrb(t_stack **lst);
 void	rrr(t_stack **lsta, t_stack **lstb);
 void	print_lst(t_stack **lst);
+void	print_node(t_stack *node);
 int		ft_atoi(const char *str);
 void	print_node(t_stack *node);
 void	bubble_sort(t_stack **a);

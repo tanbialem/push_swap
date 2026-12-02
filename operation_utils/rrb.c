@@ -12,7 +12,7 @@
 
 #include "../push_swap.h"
 
-void	rrb(t_stack **lst)
+void	rrb(t_stack *lst)
 {
 	t_stack	*node;
 

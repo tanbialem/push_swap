@@ -6,24 +6,24 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:32 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 13:51:03 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:54:43 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	sa(t_stack **lsta)
+void	sa(t_stack *lsta)
 {
 	t_stack	*temp;
 
-	if (!lsta[0] || !(lsta[0])->next)
+	if (!lsta || !(lsta)->next)
 		return ;
-	temp = lsta[0]->next;
-	lsta[0]->next = temp->next;
+	temp = lsta->next;
+	lsta->next = temp->next;
 	if (temp->next)
-		temp->next->prev = lsta[0];
+		temp->next->prev = lsta;
 	temp->prev = NULL;
-	temp->next = lsta[0];
-	lsta[0]->prev = temp;
+	temp->next = lsta;
+	lsta->prev = temp;
 	ft_printf("sa\n");
 }
