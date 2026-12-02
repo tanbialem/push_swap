@@ -1,6 +1,6 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SOURCES = push_swap.c \
+SOURCES = push_swap.c bubble_sort.c \
 	operation_utils/pa.c operation_utils/pb.c \
 	operation_utils/ra.c operation_utils/rb.c operation_utils/rr.c \
 	operation_utils/rra.c operation_utils/rrb.c operation_utils/rrr.c \
