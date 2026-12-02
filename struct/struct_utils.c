@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 11:37:05 by jquer            ###   ########.fr       */
+/*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/01 14:25:32 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_stack	*new_node(int value)
 	return (node);
 }
 
-void	del_node(t_stack *node)
+void	del_node(t_stack **node)
 {
 	node->next = NULL;
 	node->prev = NULL;
@@ -32,24 +32,24 @@ void	del_node(t_stack *node)
 	free(node);
 }
 
-void	add_front(t_stack *node, t_stack *lst)
+void	add_front(t_stack **node, t_stack **lst)
 {
 	first_node(lst)->prev = node;
-	node->next = lst;
-	node->prev = NULL;
+	(*node)->next = lst;
+	(*node)->prev = NULL;
 }
 
-void	add_back(t_stack *node, t_stack *lst)
+void	add_back(t_stack **node, t_stack **lst)
 {
-	last_node(lst)->next = node;
-	node->prev = last_node(lst);
+	last_node(lst)->next = *node;
+	(*node)->prev = last_node(lst);
 }
 
-t_stack	*last_node(t_stack *lst)
+t_stack	*last_node(t_stack **lst)
 {
 	t_stack	*temp;
 
-	temp = lst;
+	temp = *lst;
 	while (temp->next)
 		temp = temp->next;
 	return (temp);

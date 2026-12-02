@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:06 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 08:56:09 by jquer            ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:06 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/02 11:36:19 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	pb(t_stack *lsta, t_stack *lstb)
 {
 	t_stack	*node;
 
-	if (!lsta || !lstb || !lsta)
+	if (!lsta || !lstb || !((lsta)->next))
 		return ;
 	node = lsta;
 	lsta = node->next;
