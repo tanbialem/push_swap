@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/01 14:38:15 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:50:05 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ double	compute_disorder(t_stack *a)
 {
 	t_stack	*i;
 	t_stack	*j;
-	int 	mistakes;
-	int 	total_pairs;
+	int		mistakes;
+	int		total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
@@ -36,11 +36,10 @@ double	compute_disorder(t_stack *a)
 	}
 	if (total_pairs == 0)
 		return (0.0);
-	return ((double)mistakes / (double)total_pairs);
+	return ((double) mistakes / (double) total_pairs);
 }
 
-
-int	main(void)
+int	ft_atoi(const char *str)
 {
 	int	res;
 	int	sign;
@@ -72,11 +71,12 @@ int	main(int argc, char *argv[])
 	i = 1;
 	if (argc <= 0)
 		return (NULL);
-	a = NULL;
+	lista = NULL;
+	listb = NULL;
 	while (argv[i])
 	{
-		add_back(new_node(ft_atoi(argv[i])), &a);
+		add_back(new_node(ft_atoi(argv[i])), lista);
 		i++;
 	}
-	print_node(a);
+	print_node(lista);
 }
