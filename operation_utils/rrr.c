@@ -6,13 +6,13 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:28 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 13:51:01 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:54:30 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rrr(t_stack **lsta, t_stack **lstb)
+void	rrr(t_stack *lsta, t_stack *lstb)
 {
 	t_stack	*node;
 

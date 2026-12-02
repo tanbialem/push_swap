@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 13:48:35 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:30:54 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ void	rra(t_stack **lst);
 void	rrb(t_stack **lst);
 void	rrr(t_stack **lsta, t_stack **lstb);
 void	print_lst(t_stack **lst);
+void	print_node(t_stack *node);
 int		ft_atoi(const char *str);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 13:51:23 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:27:32 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,25 +32,16 @@ void	del_node(t_stack *node)
 	free(node);
 }
 
-void	add_front(t_stack **node, t_stack **lst)
+void	add_front(t_stack *node, t_stack **lst)
 {
 	first_node(lst)->prev = node;
-	(*node)->next = lst;
-	(*node)->prev = NULL;
+	node->next = first_node(lst);
+	node->prev = NULL;
 }
 
-void	add_back(t_stack **node, t_stack **lst)
+void	add_back(t_stack *node, t_stack **lst)
 {
-	last_node(lst)->next = *node;
-	(*node)->prev = last_node(lst);
-}
-
-t_stack	*last_node(t_stack **lst)
-{
-	t_stack	*temp;
-
-	temp = *lst;
-	while (temp->next)
-		temp = temp->next;
-	return (temp);
+	last_node(lst)->next = node;
+	node->prev = last_node(lst);
+	node->next = NULL;
 }
