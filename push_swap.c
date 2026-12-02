@@ -12,7 +12,35 @@
 
 #include "push_swap.h"
 
-int	ft_atoi(const char *str)
+double	compute_disorder(t_stack *a)
+{
+	t_stack	*i;
+	t_stack	*j;
+	int 	mistakes;
+	int 	total_pairs;
+
+	mistakes = 0;
+	total_pairs = 0;
+	i = a;
+	while (i)
+	{
+		j = i->next;
+		while (j)
+		{
+			total_pairs++;
+			if (i->value > j->value)
+				mistakes++;
+			j = j->next;
+		}
+		i = i->next;
+	}
+	if (total_pairs == 0)
+		return (0.0);
+	return ((double)mistakes / (double)total_pairs);
+}
+
+
+int	main(void)
 {
 	int	res;
 	int	sign;

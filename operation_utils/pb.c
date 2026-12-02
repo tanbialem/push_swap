@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   pb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:06 by tbiais-l          #+#    #+#             */
 /*   Updated: 2026/12/02 11:36:19 by tbiais-l         ###   ########.fr       */

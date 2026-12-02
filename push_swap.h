@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
 /*   Updated: 2026/12/01 14:32:15 by tbiais-l         ###   ########.fr       */
@@ -16,13 +16,13 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <stdio.h>
-
+# include "ft_printf.h"
 typedef struct s_stack
 {
-	int		value;
-	int		size;
-	t_stack	*next;
-	t_stack	*prev;
+	int				value;
+	int				size;
+	struct s_stack	*next;
+	struct s_stack	*prev;
 }	t_stack;
 
 t_stack	*last_node(t_stack **lst);
