@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:02:50 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 15:36:20 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/02 15:47:54 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	bubble_sort(t_stack **a)
 	size_t	i;
 	size_t	j;
 
-	len = struct_len(*a);
+	len = struct_len(a);
 	if (len < 2)
 		return ;
 	i = 0;
