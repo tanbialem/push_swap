@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 14:44:11 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/02 14:54:39 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	main(int argc, char *argv[])
 
 	i = 1;
 	if (argc <= 0)
-		return (NULL);
+		return (0);
 	lista = NULL;
 	listb = NULL;
 	while (argv[i])
@@ -78,5 +78,5 @@ int	main(int argc, char *argv[])
 		add_back(new_node(ft_atoi(argv[i])), lista);
 		i++;
 	}
-	print_node(lista);
+	print_node(*lista);
 }
