@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rrb.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 14:54:23 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:25 by username          #+#    #+#             */
+/*   Updated: 2026/12/02 14:50:07 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	rrb(t_stack *lst)
 {
 	t_stack	*node;
 
-	if (!lst || !lst->next)
+	if (!lst || !lst[0] || !((lst[0])->next))
 		return ;
 	node = last_node(lst);
 	last_node(lst)->prev->next = NULL;
