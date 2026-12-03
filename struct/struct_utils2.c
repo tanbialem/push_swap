@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:04:58 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 14:31:32 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/03 09:46:29 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,17 @@ size_t	struct_len(t_stack **lst)
 void	print_node(t_stack *node)
 {
 	ft_printf("%d ", node->value);
+}
+
+void	print_lst(t_stack **lst)
+{
+	t_stack	*temp;
+
+	temp = first_node(lst);
+	while (temp)
+	{
+		print_node(temp);
+		temp = temp->next;
+	}
+	ft_printf("\n");
 }
