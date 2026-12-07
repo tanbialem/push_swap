@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:20 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 09:36:07 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/07 10:47:50 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,6 @@ void	rra(t_stack **lst)
 	node = last_node(lst);
 	last_node(lst)->prev->next = NULL;
 	node->prev = NULL;
-	add_front(node, &node);
+	add_front(node, lst);
 	ft_printf("rra\n");
 }
