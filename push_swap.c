@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 09:35:16 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/07 10:29:02 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,19 +64,26 @@ int	ft_atoi(const char *str)
 
 int	main(int argc, char *argv[])
 {
-	int		i;
 	t_stack	*lista;
-	t_stack	*listb;
+	t_stack	*node;
+	int		i;
 
-	i = 1;
-	if (argc <= 0)
+	if (argc < 2)
 		return (0);
 	lista = NULL;
-	listb = NULL;
-	while (argv[i])
+	i = 1;
+	while (i < argc)
 	{
-		add_back(new_node(ft_atoi(argv[0])), &lista);
+		node = new_node(ft_atoi(argv[i]));
+		if (!node)
+		{
+			free_stack(&lista);
+			return (1);
+		}
+		add_back(node, &lista);
 		i++;
 	}
-	print_node(lista);
+	bubble_sort(&lista);
+	free_stack(&lista);
+	return (0);
 }

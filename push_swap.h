@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 09:55:13 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/07 10:30:52 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,6 @@ void	print_node(t_stack *node);
 int		ft_atoi(const char *str);
 void	print_node(t_stack *node);
 void	bubble_sort(t_stack **a);
+void	free_stack(t_stack **lst);
 
 #endif

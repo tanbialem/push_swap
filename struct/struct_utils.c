@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 09:37:42 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/07 10:28:08 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,19 +34,29 @@ void	del_node(t_stack *node)
 
 void	add_front(t_stack *node, t_stack **lst)
 {
-	first_node(lst)->prev = node;
-	node->next = first_node(lst);
+	if (!node || !lst)
+		return ;
 	node->prev = NULL;
+	node->next = *lst;
+	if (*lst)
+		(*lst)->prev = node;
+	*lst = node;
 }
 
 void	add_back(t_stack *node, t_stack **lst)
 {
+	t_stack	*last;
+
+	if (!node || !lst)
+		return ;
+	node->next = NULL;
 	if (!*lst)
 	{
-		lst = &node;
+		node->prev = NULL;
+		*lst = node;
 		return ;
 	}
-	last_node(lst)->next = node;
-	node->prev = last_node(lst);
-	node->next = NULL;
+	last = last_node(lst);
+	last->next = node;
+	node->prev = last;
 }
