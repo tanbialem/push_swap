@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:12:30 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 17:40:30 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/30 11:12:30 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 09:35:42 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	pa(t_stack **lsta, t_stack **lstb)
 	*lstb = node->next;
 	if (*lstb)
 		(*lstb)->prev = NULL;
-	node->next = lsta;
+	node->next = *lsta;
 	node->prev = NULL;
 	if (*lsta)
 		(*lsta)->prev = node;

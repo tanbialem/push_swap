@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   allput.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/03 12:20:37 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/11/26 16:54:37 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/03 12:20:37 by username          #+#    #+#             */
+/*   Updated: 2026/12/04 09:53:33 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ int	ft_putptr(void *ptr)
 	return (len);
 }
 
-#include <stdio.h>
+// #include <stdio.h>
 
 // int	main(void)
 // {

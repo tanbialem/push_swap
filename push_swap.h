@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 17:38:21 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
+/*   Updated: 2026/12/04 09:55:13 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include "ft_printf.h"
+
 typedef struct s_stack
 {
 	int				value;
@@ -24,7 +25,20 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }	t_stack;
-
+typedef struct s_bench
+{
+	int	nb_sa;
+	int	nb_sb;
+	int	nb_ss;
+	int	nb_pa;
+	int	nb_pb;
+	int	nb_ra;
+	int	nb_rb;
+	int	nb_rr;
+	int	nb_rra;
+	int	nb_rrb;
+	int	nb_rrr;
+}	t_bench;
 t_stack	*last_node(t_stack **lst);
 void	add_back(t_stack *node, t_stack **lst);
 t_stack	*first_node(t_stack **lst);

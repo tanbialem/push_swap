@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 14:27:32 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 09:37:42 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,11 @@ void	add_front(t_stack *node, t_stack **lst)
 
 void	add_back(t_stack *node, t_stack **lst)
 {
+	if (!*lst)
+	{
+		lst = &node;
+		return ;
+	}
 	last_node(lst)->next = node;
 	node->prev = last_node(lst);
 	node->next = NULL;

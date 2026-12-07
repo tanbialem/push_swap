@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/03 09:46:29 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 09:35:16 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,9 @@ double	compute_disorder(t_stack *a)
 
 int	ft_atoi(const char *str)
 {
-	int	res;
-	int	sign;
-	int	i;
+	long	res;
+	int		sign;
+	int		i;
 
 	sign = 1;
 	res = 0;
@@ -65,8 +65,8 @@ int	ft_atoi(const char *str)
 int	main(int argc, char *argv[])
 {
 	int		i;
-	t_stack	**lista;
-	t_stack	**listb;
+	t_stack	*lista;
+	t_stack	*listb;
 
 	i = 1;
 	if (argc <= 0)
@@ -75,8 +75,8 @@ int	main(int argc, char *argv[])
 	listb = NULL;
 	while (argv[i])
 	{
-		add_back(new_node(ft_atoi(argv[i])), lista);
+		add_back(new_node(ft_atoi(argv[0])), &lista);
 		i++;
 	}
-	print_node(*lista);
+	print_node(lista);
 }
