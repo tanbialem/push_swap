@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:32 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 17:51:56 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:10:48 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,6 @@ void	sa(t_stack **lsta)
 	temp->prev = NULL;
 	temp->next = *lsta;
 	(*lsta)->prev = temp;
+	*lsta = temp;
 	ft_printf("sa\n");
 }

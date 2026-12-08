@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 12:12:16 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:17:51 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,35 @@ int	ft_atoi(const char *str)
 	return (res * sign);
 }
 
+int	check_args(char **argv, int argc)
+{
+	int	i;
+	int	j;
+
+	i = 1;
+	while (i < argc)
+	{
+		j = 0;
+		if (argv[i][j] == '-' || argv[i][j] == '+')
+			j++;
+		while (argv[i][j])
+		{
+			if (!ft_isdigit(argv[i][j]))
+				return (0);
+			j++;
+		}
+		i++;
+	}
+	return (1);
+}
+
 int	main(int argc, char *argv[])
 {
 	t_stack	*lista;
 	t_stack	*node;
 	int		i;
 
-	if (argc < 2)
+	if (argc < 2 || !argv[1] || !check_args(argv, argc))
 		return (0);
 	lista = NULL;
 	i = 1;

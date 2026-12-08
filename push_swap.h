@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 10:30:52 by jquer            ###   ########.fr       */
+/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/08 15:26:00 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,10 @@ void	rrr(t_stack **lsta, t_stack **lstb);
 void	print_lst(t_stack **lst);
 void	print_node(t_stack *node);
 int		ft_atoi(const char *str);
-void	print_node(t_stack *node);
 void	bubble_sort(t_stack **a);
 void	free_stack(t_stack **lst);
+int		check_args(char **argv, int argc);
+int		is_sorted(t_stack *lst);
+int		ft_isdigit(int c);
 
 #endif

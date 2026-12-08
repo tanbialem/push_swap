@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:02:50 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/03 09:46:29 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:12:39 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ static int	is_sorted(t_stack *lst)
 	return (1);
 }
 
+#include <stdio.h>
+
 void	bubble_sort(t_stack **a)
 {
 	size_t	len;
@@ -36,14 +38,19 @@ void	bubble_sort(t_stack **a)
 	while (i < len - 1 && !is_sorted(*a))
 	{
 		j = 0;
-		while (j < len - 1)
+		while (j < len - 1 && !is_sorted(*a))
 		{
 			if ((*a)->value > (*a)->next->value)
+			{
 				sa(a);
+				print_lst(a);
+			}
 			ra(a);
 			j++;
+			print_lst(a);
 		}
 		ra(a);
 		i++;
 	}
+	print_lst(a);
 }
