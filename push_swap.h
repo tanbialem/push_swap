@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 18:37:59 by jujup            ###   ########.fr       */
+/*   Created: 2026/12/08 18:46:43 by username          #+#    #+#             */
+/*   Updated: 2026/12/08 18:49:19 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,13 @@ void	rrr(t_stack **lsta, t_stack **lstb);
 void	print_lst(t_stack **lst);
 void	print_node(t_stack *node);
 int		ft_atoi(const char *str);
-void	print_node(t_stack *node);
 void	bubble_sort(t_stack **a);
 void	free_stack(t_stack **lst);
+int		check_args(char **argv, int argc);
+int		ft_isdigit(int c);
+void	choose_algorithm(int flag, t_stack **a);
+int		flag_checker(int argc, char **argv);
+int		ft_strcmp(const char *s1, const char *s2);
 int		reverse_rotate(t_stack **lst);
 
 #endif
