@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ss.c                                               :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:38 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 09:54:17 by jquer            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ss.c                                              :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/30 11:13:38 by username         #+#    #+#              */
+/*   Updated: 2026/12/08 19:23:50 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void	ss(t_stack **lsta, t_stack **lstb)
 	temp->prev = NULL;
 	temp->next = *lsta;
 	(*lsta)->prev = temp;
+	*lsta = temp;
 	if (!lstb || !(*lstb) || !((*lstb)->next))
 		return ;
 	temp = (*lstb)->next;
@@ -34,5 +35,6 @@ void	ss(t_stack **lsta, t_stack **lstb)
 	temp->prev = NULL;
 	temp->next = *lstb;
 	(*lstb)->prev = temp;
+	*lstb = temp;
 	ft_printf("ss\n");
 }

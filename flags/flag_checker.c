@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   flag_checker.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 17:42:56 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   flag_checker.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/08 16:46:51 by username         #+#    #+#              */
+/*   Updated: 2026/12/08 20:29:22 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,8 @@
 int	flag_checker(int argc, char **argv)
 {
 	int	i;
-	int	j;
 
 	i = 1;
-	j = 0;
 	while (i < argc)
 	{
 		if (argv[i][0] == '-' && argv[i][1] == '-' && argv[i][2] == !'\0')
@@ -39,13 +37,10 @@ void	choose_algorithm(int flag, t_stack **a)
 {
 	if (flag == 0)
 		;
-	// adaptative_algorithm(a);
 	else if (flag == 1)
 		bubble_sort(a);
 	else if (flag == 2)
 		;
-	// Call medium algorithm
 	else if (flag == 3)
 		;
-	// Call complex algorithm
 }
