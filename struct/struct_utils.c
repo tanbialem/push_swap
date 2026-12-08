@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 14:27:32 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 10:46:34 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,29 @@ void	del_node(t_stack *node)
 
 void	add_front(t_stack *node, t_stack **lst)
 {
-	first_node(lst)->prev = node;
-	node->next = first_node(lst);
+	if (!node || !lst)
+		return ;
 	node->prev = NULL;
+	node->next = *lst;
+	if (*lst)
+		(*lst)->prev = node;
+	*lst = node;
 }
 
 void	add_back(t_stack *node, t_stack **lst)
 {
-	last_node(lst)->next = node;
-	node->prev = last_node(lst);
+	t_stack	*last;
+
+	if (!node || !lst)
+		return ;
 	node->next = NULL;
+	if (!*lst)
+	{
+		node->prev = NULL;
+		*lst = node;
+		return ;
+	}
+	last = last_node(lst);
+	last->next = node;
+	node->prev = last;
 }

@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 12:10:44 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:12:16 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,9 @@ double	compute_disorder(t_stack *a)
 
 int	ft_atoi(const char *str)
 {
-	int	res;
-	int	sign;
-	int	i;
+	long	res;
+	int		sign;
+	int		i;
 
 	sign = 1;
 	res = 0;
@@ -64,19 +64,26 @@ int	ft_atoi(const char *str)
 
 int	main(int argc, char *argv[])
 {
+	t_stack	*lista;
+	t_stack	*node;
 	int		i;
-	t_stack	**lista;
-	t_stack	**listb;
 
-	i = 1;
-	if (argc <= 0)
+	if (argc < 2)
 		return (0);
 	lista = NULL;
-	listb = NULL;
-	while (argv[i])
+	i = 1;
+	while (i < argc)
 	{
-		add_back(new_node(ft_atoi(argv[i])), lista);
+		node = new_node(ft_atoi(argv[i]));
+		if (!node)
+		{
+			free_stack(&lista);
+			return (1);
+		}
+		add_back(node, &lista);
 		i++;
 	}
-	print_node(*lista);
+	bubble_sort(&lista);
+	free_stack(&lista);
+	return (0);
 }
