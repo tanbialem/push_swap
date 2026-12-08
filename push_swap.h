@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 10:30:52 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/08 18:37:59 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,6 @@ int		ft_atoi(const char *str);
 void	print_node(t_stack *node);
 void	bubble_sort(t_stack **a);
 void	free_stack(t_stack **lst);
+int		reverse_rotate(t_stack **lst);
 
 #endif

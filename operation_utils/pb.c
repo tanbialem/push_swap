@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:06 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 17:41:52 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:06 by username          #+#    #+#             */
+/*   Updated: 2026/12/08 18:33:23 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	pb(t_stack **lsta, t_stack **lstb)
 {
 	t_stack	*node;
 
-	if (!lsta || !lstb || !((*lsta)->next))
+	if (!lsta || !lstb || !*lsta)
 		return ;
 	node = *lsta;
 	*lsta = node->next;
