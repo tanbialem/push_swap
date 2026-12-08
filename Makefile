@@ -1,7 +1,8 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SOURCES = push_swap.c \
-	bubble_sort.c \
+	flags/flag_checker.c \
+	sorts/bubble_sort.c \
 	ft_utils/ft_isdigit.c \
 	operation_utils/pa.c \
 	operation_utils/pb.c \
@@ -15,7 +16,8 @@ SOURCES = push_swap.c \
 	operation_utils/sb.c \
 	operation_utils/ss.c \
 	struct/struct_utils.c \
-	struct/struct_utils2.c 
+	struct/struct_utils2.c \
+	ft_utils/ft_strcmp.c
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap
 FT_PRINTF_DIR = ft_printf
