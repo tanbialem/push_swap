@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:02:50 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 15:12:39 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:35:51 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,9 @@ void	bubble_sort(t_stack **a)
 			if ((*a)->value > (*a)->next->value)
 			{
 				sa(a);
-				print_lst(a);
 			}
 			ra(a);
 			j++;
-			print_lst(a);
 		}
 		ra(a);
 		i++;
