@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:46:51 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:46:36 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/08 23:08:02 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	choose_algorithm(int flag, t_stack **a)
 		;
 	// adaptative_algorithm(a);
 	else if (flag == 1)
-		bubble_sort(a);
+		bubble_sort(a, NULL);
 	else if (flag == 2)
 		;
 	// Call medium algorithm
