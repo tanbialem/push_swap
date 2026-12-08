@@ -1,5 +1,6 @@
 /* ************************************************************************** */
 /*                                                                            */
+<<<<<<< HEAD
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
@@ -7,6 +8,15 @@
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 17:14:24 by username         #+#    #+#              */
 /*   Updated: 2026/12/08 23:05:18 by username        ###   ########.fr        */
+=======
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 18:46:43 by username          #+#    #+#             */
+/*   Updated: 2026/12/08 18:49:19 by jujup            ###   ########.fr       */
+>>>>>>> 374c6a0afd6beeb50a946e0f486db80488af4f8b
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +76,12 @@ int		check_args(char **argv, int argc);
 int		ft_isdigit(int c);
 void	choose_algorithm(int flag, t_stack **a);
 int		flag_checker(int argc, char **argv);
+<<<<<<< HEAD
 int		ft_strcmp(char *s1, char *s2);
 int		ft_strncmp(char *s1, char *s2, int n);
+=======
+int		ft_strcmp(const char *s1, const char *s2);
+int		reverse_rotate(t_stack **lst);
+>>>>>>> 374c6a0afd6beeb50a946e0f486db80488af4f8b
 
 #endif
