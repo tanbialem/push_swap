@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:20 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 18:37:21 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/08 19:42:07 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,12 @@ int	reverse_rotate(t_stack **lst)
 	return (1);
 }
 
-void	rra(t_stack **lst)
+void	rra(t_stack **lsta, t_bench *bench)
 {
-	if (reverse_rotate(lst))
+	if (reverse_rotate(lsta))
+	{
+		bench->nb_rra++;
 		ft_printf("rra\n");
+	}
 }
+

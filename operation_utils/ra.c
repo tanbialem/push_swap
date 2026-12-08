@@ -3,27 +3,38 @@
 /*                                                        :::      ::::::::   */
 /*   ra.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:10 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/02 17:42:04 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:10 by username          #+#    #+#             */
+/*   Updated: 2026/12/08 19:41:15 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ra(t_stack **lst)
+int	rotate(t_stack **lst)
 {
 	t_stack	*node;
+	t_stack	*last;
 
-	if (!lst || !((*lst)->next))
-		return ;
+	if (!lst || !*lst || !(*lst)->next)
+		return (0);
 	node = *lst;
+	last = last_node(lst);
 	*lst = node->next;
-	if (*lst)
-		(*lst)->prev = NULL;
+	(*lst)->prev = NULL;
 	node->next = NULL;
-	node->prev = last_node(lst);
-	last_node(lst)->next = node;
-	ft_printf("ra\n");
+	node->prev = last;
+	last->next = node;
+	return (1);
 }
+
+void	ra(t_stack **lsta, t_bench *bench)
+{
+	if (rotate(lsta))
+	{
+		bench->nb_ra++;
+		ft_printf("ra\n");
+	}
+}
+

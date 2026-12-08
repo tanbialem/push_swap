@@ -6,13 +6,13 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:12:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 18:34:00 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/08 19:51:10 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	pa(t_stack **lsta, t_stack **lstb)
+void	pa(t_stack **lsta, t_stack **lstb, t_bench *bench)
 {
 	t_stack	*node;
 
@@ -27,5 +27,7 @@ void	pa(t_stack **lsta, t_stack **lstb)
 	if (*lsta)
 		(*lsta)->prev = node;
 	*lsta = node;
+	bench->nb_pa++;
 	ft_printf("pa\n");
 }
+

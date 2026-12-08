@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flag_checker.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 17:42:56 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/08 16:46:51 by username          #+#    #+#             */
+/*   Updated: 2026/12/08 20:09:32 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,11 @@
 int	flag_checker(int argc, char **argv)
 {
 	int	i;
-	int	j;
 
 	i = 1;
-	j = 0;
 	while (i < argc)
 	{
-		if (argv[i][0] == '-' && argv[i][1] == '-' && argv[i][2] == !'\0')
+		if (argv[i][0] == '-' && argv[i][1] == '-' && argv[i][2] != '\0')
 		{
 			if (ft_strcmp(argv[i], "--simple") == 0)
 				return (1);
