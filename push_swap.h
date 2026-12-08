@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 17:39:34 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/08 18:46:43 by username          #+#    #+#             */
+/*   Updated: 2026/12/08 18:49:19 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,5 +67,6 @@ int		ft_isdigit(int c);
 void	choose_algorithm(int flag, t_stack **a);
 int		flag_checker(int argc, char **argv);
 int		ft_strcmp(const char *s1, const char *s2);
+int		reverse_rotate(t_stack **lst);
 
 #endif

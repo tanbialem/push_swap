@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rrr.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:28 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 09:54:11 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/08 18:37:46 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,10 @@
 
 void	rrr(t_stack **lsta, t_stack **lstb)
 {
-	t_stack	*node;
+	int	moved;
 
-	if (!lsta || !(*lsta) || !((*lsta)->next))
-		return ;
-	node = last_node(lsta);
-	last_node(lsta)->prev->next = NULL;
-	node->prev = NULL;
-	add_front(node, lsta);
-	if (!lstb || !(*lstb) || !((*lstb)->next))
-		return ;
-	node = last_node(lstb);
-	last_node(lstb)->prev->next = NULL;
-	node->prev = NULL;
-	add_front(node, lstb);
-	ft_printf("rrr\n");
+	moved = reverse_rotate(lsta);
+	moved += reverse_rotate(lstb);
+	if (moved)
+		ft_printf("rrr\n");
 }
