@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct_utils2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 14:04:58 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/03 09:46:29 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/30 14:04:58 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 10:30:34 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,15 @@ size_t	struct_len(t_stack **lst)
 	size_t	i;
 	t_stack	*temp;
 
-	temp = first_node(lst);
+	if (!lst)
+		return (0);
+	temp = *lst;
 	i = 0;
-	while (temp->next)
+	while (temp)
+	{
 		i++;
+		temp = temp->next;
+	}
 	return (i);
 }
 
@@ -60,4 +65,18 @@ void	print_lst(t_stack **lst)
 		temp = temp->next;
 	}
 	ft_printf("\n");
+}
+
+void	free_stack(t_stack **lst)
+{
+	t_stack	*tmp;
+
+	if (!lst)
+		return ;
+	while (*lst)
+	{
+		tmp = (*lst)->next;
+		free(*lst);
+		*lst = tmp;
+	}
 }
