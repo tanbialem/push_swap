@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   allput.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/03 12:20:37 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 09:53:33 by jquer            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   allput.c                                          :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/03 12:20:37 by username         #+#    #+#              */
+/*   Updated: 2026/12/08 21:11:59 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ int	ft_putptr(void *ptr)
 	if (ft_putstr("0x") == -1)
 		return (-1);
 	len += 2;
-	tmp = ft_puthex((unsigned long) ptr, 'x');
+	tmp = ft_puthex((unsigned long long) ptr, 'x');
 	if (tmp == -1)
 		return (-1);
 	len += tmp;

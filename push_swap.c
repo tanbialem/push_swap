@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 15:17:51 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
+/*   Updated: 2026/12/08 23:08:19 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,13 +96,16 @@ int	main(int argc, char *argv[])
 	i = 1;
 	while (i < argc)
 	{
-		node = new_node(ft_atoi(argv[i]));
-		if (!node)
+		if (!(ft_strncmp(argv[i], "--", 2)))
 		{
-			free_stack(&lista);
-			return (1);
+			node = new_node(ft_atoi(argv[i]));
+			if (!node)
+			{
+				free_stack(&lista);
+				return (1);
+			}
+			add_back(node, &lista);
 		}
-		add_back(node, &lista);
 		i++;
 	}
 	bubble_sort(&lista);
