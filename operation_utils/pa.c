@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:12:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 09:35:42 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/08 18:34:00 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	pa(t_stack **lsta, t_stack **lstb)
 {
 	t_stack	*node;
 
-	if (!*lsta || !*lstb || !((*lstb)->next))
+	if (!lsta || !lstb || !*lstb)
 		return ;
 	node = *lstb;
 	*lstb = node->next;
