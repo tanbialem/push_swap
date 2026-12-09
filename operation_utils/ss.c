@@ -1,40 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ss.c                                              :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/30 11:13:38 by username         #+#    #+#              */
-/*   Updated: 2026/12/08 19:23:50 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ss.c                                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 11:13:38 by username          #+#    #+#             */
+/*   Updated: 2026/12/09 16:30:27 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ss(t_stack **lsta, t_stack **lstb)
+void	ss(t_stack **lsta, t_stack **lstb, t_bench *bench)
 {
-	t_stack	*temp;
+	int	moved;
 
-	if (!lsta || !(*lsta) || !((*lsta)->next))
-		return ;
-	temp = (*lsta)->next;
-	(*lsta)->next = temp->next;
-	if (temp->next)
-		temp->next->prev = *lsta;
-	temp->prev = NULL;
-	temp->next = *lsta;
-	(*lsta)->prev = temp;
-	*lsta = temp;
-	if (!lstb || !(*lstb) || !((*lstb)->next))
-		return ;
-	temp = (*lstb)->next;
-	(*lstb)->next = temp->next;
-	if (temp->next)
-		temp->next->prev = *lstb;
-	temp->prev = NULL;
-	temp->next = *lstb;
-	(*lstb)->prev = temp;
-	*lstb = temp;
-	ft_printf("ss\n");
+	moved = swap(lsta);
+	moved += swap(lstb);
+	if (moved)
+	{
+		bench->nb_ss++;
+		ft_printf("ss\n");
+	}
 }
+
