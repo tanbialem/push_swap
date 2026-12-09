@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 15:55:10 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/09 16:05:32 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ t_stack	*last_node(t_stack **lst);
 size_t	struct_len(t_stack **lst);
 void	print_node(t_stack *node);
 void	print_lst(t_stack **lst);
-void	free_stack(t_stack **lst);
+void	del_stack(t_stack **lst);
 int		swap(t_stack **lst);
 int		rotate(t_stack **lst);
 int		reverse_rotate(t_stack **lst);

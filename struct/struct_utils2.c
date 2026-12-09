@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:04:58 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 20:47:06 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/09 16:05:21 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	print_lst(t_stack **lst)
 	ft_printf("\n");
 }
 
-void	free_stack(t_stack **lst)
+void	del_stack(t_stack **lst)
 {
 	t_stack	*tmp;
 
