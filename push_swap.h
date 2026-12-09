@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 15:52:46 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/09 15:55:10 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ void	rr(t_stack **lsta, t_stack **lstb, t_bench *bench);
 void	rra(t_stack **lsta, t_bench *bench);
 void	rrb(t_stack **lstb, t_bench *bench);
 void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench);
-int		ft_strcmp(const char *s1, const char *s2);
 void	init_bench(t_bench *bench);
 int		total_ops(t_bench *bench);
 int		has_bench(int argc, char **argv);
@@ -77,5 +76,6 @@ int		ft_atoi(const char *str);
 void	bubble_sort(t_stack **a, t_bench *bench);
 int	ft_isdigit(int c);
 int	ft_strcmp(const char *s1, const char *s2);
+int	ft_strncmp(char *s1, char *s2, int n);
 
 #endif
