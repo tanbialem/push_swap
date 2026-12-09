@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bubble_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:02:50 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 16:40:32 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:47:00 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	is_sorted(t_stack *lst)
 
 #include <stdio.h>
 
-void	bubble_sort(t_stack **a)
+void	bubble_sort(t_stack **a, t_bench *bench)
 {
 	size_t	len;
 	size_t	i;
@@ -38,17 +38,15 @@ void	bubble_sort(t_stack **a)
 	while (i < len - 1 && !is_sorted(*a))
 	{
 		j = 0;
-		while (j < len - 1 && !is_sorted(*a))
+		while (j < len - 1)
 		{
 			if ((*a)->value > (*a)->next->value)
-			{
-				sa(a);
-			}
-			ra(a);
+				sa(a, bench);
+			ra(a, bench);
 			j++;
 		}
-		ra(a);
+		ra(a, bench);
 		i++;
 	}
-	print_lst(a);
 }
+

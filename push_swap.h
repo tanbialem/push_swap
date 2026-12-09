@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 17:14:24 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 14:27:38 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
+/*   Updated: 2026/12/09 16:24:56 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
 # include "ft_printf.h"
 
 typedef struct s_stack
@@ -28,49 +27,56 @@ typedef struct s_stack
 
 typedef struct s_bench
 {
-	int	nb_sa;
-	int	nb_sb;
-	int	nb_ss;
-	int	nb_pa;
-	int	nb_pb;
-	int	nb_ra;
-	int	nb_rb;
-	int	nb_rr;
-	int	nb_rra;
-	int	nb_rrb;
-	int	nb_rrr;
+	int			nb_sa;
+	int			nb_sb;
+	int			nb_ss;
+	int			nb_pa;
+	int			nb_pb;
+	int			nb_ra;
+	int			nb_rb;
+	int			nb_rr;
+	int			nb_rra;
+	int			nb_rrb;
+	int			nb_rrr;
+	double		disorder;
+	const char	*strategy;
 }	t_bench;
 
-t_stack	*last_node(t_stack **lst);
-void	add_back(t_stack *node, t_stack **lst);
-t_stack	*first_node(t_stack **lst);
+t_stack	*new_node(int value);
 void	del_node(t_stack *node);
 void	add_front(t_stack *node, t_stack **lst);
+void	add_back(t_stack *node, t_stack **lst);
+t_stack	*first_node(t_stack **lst);
+t_stack	*last_node(t_stack **lst);
 size_t	struct_len(t_stack **lst);
-t_stack	*new_node(int value);
-void	pa(t_stack **lsta, t_stack **lstb);
-void	pb(t_stack **lsta, t_stack **lstb);
-void	sa(t_stack **lst);
-void	sb(t_stack **lst);
-void	ss(t_stack **lsta, t_stack **lstb);
-void	ra(t_stack **lst);
-void	rb(t_stack **lst);
-void	rr(t_stack **lsta, t_stack **lstb);
-void	rra(t_stack **lst);
-void	rrb(t_stack **lst);
-void	rrr(t_stack **lsta, t_stack **lstb);
-void	print_lst(t_stack **lst);
 void	print_node(t_stack *node);
-int		ft_atoi(const char *str);
-void	bubble_sort(t_stack **a);
+void	print_lst(t_stack **lst);
 void	del_stack(t_stack **lst);
-int		check_args(char **argv, int argc);
-int		ft_isdigit(int c);
-void	choose_algorithm(int flag, t_stack **a);
-int		flag_checker(int argc, char **argv);
-int		ft_strcmp(char *s1, char *s2);
-int		ft_strncmp(char *s1, char *s2, int n);
+int		swap(t_stack **lst);
+int		rotate(t_stack **lst);
 int		reverse_rotate(t_stack **lst);
-t_stack	**make_lst(char **argv, int i);
+void	sa(t_stack **lsta, t_bench *bench);
+void	sb(t_stack **lstb, t_bench *bench);
+void	ss(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	pa(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	pb(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	ra(t_stack **lsta, t_bench *bench);
+void	rb(t_stack **lstb, t_bench *bench);
+void	rr(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	rra(t_stack **lsta, t_bench *bench);
+void	rrb(t_stack **lstb, t_bench *bench);
+void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	init_bench(t_bench *bench);
+int		total_ops(t_bench *bench);
+int		has_bench(int argc, char **argv);
+int		is_flag(char *arg);
+void	print_bench(t_bench *bench);
+double	compute_disorder(t_stack *a);
+int		ft_atoi(const char *str);
+int		check_args(char **argv, int argc);
+void	bubble_sort(t_stack **a, t_bench *bench);
+int	ft_isdigit(int c);
+int	ft_strcmp(char *s1, char *s2);
+int	ft_strncmp(char *s1, char *s2, int n);
 
 #endif
