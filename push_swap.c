@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 16:59:48 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 17:34:51 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,27 +84,9 @@ int	check_args(char **argv, int argc)
 	return (1);
 }
 
-int	main(int argc, char *argv[])
-{
-	t_stack	*lista;
-	t_bench	*bench;
-	int		flag;
-	int		i;
-
-	bench = NULL;
-	if (argc < 2 || !argv[1] || !check_args(argv, argc))
-		return (0);
-	lista = make_lst(argc, argv, i);
-	i = 1;
-	flag = check_flags(argv, i);
-	bubble_sort(&lista, bench);
-	free_stack(&lista);
-	return (0);
-}
-
 t_stack	**make_lst(int argc, char **argv, int i)
 {
-	t_stack	*lista;
+	t_stack	**lista;
 	t_stack	*node;
 
 	lista = NULL;
@@ -115,12 +97,28 @@ t_stack	**make_lst(int argc, char **argv, int i)
 			node = new_node(ft_atoi(argv[i]));
 			if (!node)
 			{
-				free_stack(&lista);
-				return (1);
+				del_stack(lista);
+				return (NULL);
 			}
-			add_back(node, &lista);
+			add_back(node, lista);
 		}
 		i++;
 	}
 	return (lista);
+}
+
+int	main(int argc, char *argv[])
+{
+	t_stack	**lista;
+	int		i;
+	int		flag;
+
+	if (argc < 2 || !argv[1] || !check_args(argv, argc))
+		return (0);
+	i = 1;
+	lista = make_lst(argc, argv, i);
+	flag = flag_checker(argc, argv);
+	choose_algorithm(flag, lista);
+	del_stack(lista);
+	return (0);
 }
