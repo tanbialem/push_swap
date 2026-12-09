@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 17:14:24 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 16:37:29 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 14:27:38 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }	t_stack;
+
 typedef struct s_bench
 {
 	int	nb_sa;
@@ -39,6 +40,7 @@ typedef struct s_bench
 	int	nb_rrb;
 	int	nb_rrr;
 }	t_bench;
+
 t_stack	*last_node(t_stack **lst);
 void	add_back(t_stack *node, t_stack **lst);
 t_stack	*first_node(t_stack **lst);
@@ -69,5 +71,6 @@ int		flag_checker(int argc, char **argv);
 int		ft_strcmp(char *s1, char *s2);
 int		ft_strncmp(char *s1, char *s2, int n);
 int		reverse_rotate(t_stack **lst);
+t_stack	**make_lst(char **argv, int i);
 
 #endif

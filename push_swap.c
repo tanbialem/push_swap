@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/08 23:08:19 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 15:46:27 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,13 +87,25 @@ int	check_args(char **argv, int argc)
 int	main(int argc, char *argv[])
 {
 	t_stack	*lista;
-	t_stack	*node;
+	int		flag;
 	int		i;
 
 	if (argc < 2 || !argv[1] || !check_args(argv, argc))
 		return (0);
-	lista = NULL;
+	lista = make_lst(argc, argv, i);
 	i = 1;
+	flag = check_flags(argv, i);
+	bubble_sort(&lista);
+	free_stack(&lista);
+	return (0);
+}
+
+t_stack	**make_lst(int argc, char **argv, int i)
+{
+	t_stack	*lista;
+	t_stack	*node;
+
+	lista = NULL;
 	while (i < argc)
 	{
 		if (!(ft_strncmp(argv[i], "--", 2)))
@@ -108,7 +120,5 @@ int	main(int argc, char *argv[])
 		}
 		i++;
 	}
-	bubble_sort(&lista);
-	free_stack(&lista);
-	return (0);
+	return (lista);
 }
