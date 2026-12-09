@@ -5,8 +5,24 @@
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/09 17:50:19 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 17:51:10 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   push_swap.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
+<< << << < HEAD
 /*   Updated: 2026/12/09 17:46:08 by username        ###   ########.fr        */
+== == == =
+/*   Updated: 2026/12/09 17:34:51 by username        ###   ########.fr        */
+>> >> >> > tbiais - l
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,35 +100,37 @@ int	check_args(char **argv, int argc)
 	return (1);
 }
 
-static int	fill_stack(int argc, char **argv, t_stack **lista)
+t_stack	**make_lst(int argc, char **argv, int i)
 {
+	t_stack	**lista;
 	t_stack	*node;
-	int		i;
 
-	i = 1;
+	lista = NULL;
 	while (i < argc)
 	{
-		if ((ft_strncmp(argv[i], "--", 2)))
+		if (!(ft_strncmp(argv[i], "--", 2)))
 		{
 			node = new_node(ft_atoi(argv[i]));
 			if (!node)
 			{
 				del_stack(lista);
-				return (0);
+				return (NULL);
 			}
 			add_back(node, lista);
 		}
 		i++;
 	}
-	return (1);
+	return (lista);
 }
 
 int	main(int argc, char *argv[])
 {
-	t_stack	*lista;
+	t_stack	**lista;
 	t_bench	bench;
+	int		i;
+	int		flag;
 
-	if (argc < 2)
+	if (argc < 2 || !argv[1] || !check_args(argv, argc))
 		return (0);
 	lista = NULL;
 	if (!fill_stack(argc, argv, &lista))

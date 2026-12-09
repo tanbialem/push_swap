@@ -18,7 +18,8 @@ SOURCES = push_swap.c bench.c bench_print.c \
 	ft_utils/ft_strncmp.c \
 	sorts/bubble_sort.c \
 	ft_utils/ft_isdigit.c \
-	struct/struct_utils3.c
+	struct/struct_utils3.c \
+	flags/flag_checker.c
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap
 FT_PRINTF_DIR = ft_printf
