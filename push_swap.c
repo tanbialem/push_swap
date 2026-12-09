@@ -102,7 +102,7 @@ int	main(int argc, char *argv[])
 
 t_stack	**make_lst(int argc, char **argv, int i)
 {
-	t_stack	*lista;
+	t_stack	**lista;
 	t_stack	*node;
 
 	lista = NULL;
