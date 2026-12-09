@@ -5,8 +5,8 @@
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 17:34:51 by username        ###   ########.fr        */
+/*   Created: 2026/12/09 17:50:19 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 17:55:58 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,15 +110,20 @@ t_stack	**make_lst(int argc, char **argv, int i)
 int	main(int argc, char *argv[])
 {
 	t_stack	**lista;
-	int		i;
+	t_bench	bench;
 	int		flag;
 
 	if (argc < 2 || !argv[1] || !check_args(argv, argc))
 		return (0);
-	i = 1;
-	lista = make_lst(argc, argv, i);
-	flag = flag_checker(argc, argv);
-	choose_algorithm(flag, lista);
-	del_stack(lista);
+	lista = NULL;
+	if (!make_lst(argc, argv, &lista))
+		return (1);
+	init_bench(&bench);
+	bench.disorder = compute_disorder(lista);
+	bubble_sort(&lista, &bench);
+	if (has_bench(argc, argv))
+		print_bench(&bench);
+	print_lst(&lista);
+	del_stack(&lista);
 	return (0);
 }
