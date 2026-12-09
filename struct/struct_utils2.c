@@ -66,17 +66,3 @@ void	print_lst(t_stack **lst)
 	}
 	ft_printf("\n");
 }
-
-void	del_stack(t_stack **lst)
-{
-	t_stack	*tmp;
-
-	if (!lst)
-		return ;
-	while (*lst)
-	{
-		tmp = (*lst)->next;
-		del_node(*lst);
-		*lst = tmp;
-	}
-}

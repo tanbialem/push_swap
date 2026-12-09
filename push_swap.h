@@ -73,9 +73,10 @@ int		is_flag(char *arg);
 void	print_bench(t_bench *bench);
 double	compute_disorder(t_stack *a);
 int		ft_atoi(const char *str);
+int		check_args(char **argv, int argc);
 void	bubble_sort(t_stack **a, t_bench *bench);
 int	ft_isdigit(int c);
-int	ft_strcmp(char *s1,char *s2);
+int	ft_strcmp(char *s1, char *s2);
 int	ft_strncmp(char *s1, char *s2, int n);
 
 #endif
