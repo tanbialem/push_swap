@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:07:32 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/09 16:39:57 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,13 +92,13 @@ static int	fill_stack(int argc, char **argv, t_stack **lista)
 	i = 1;
 	while (i < argc)
 	{
-		if (!(ft_strncmp(argv[i], "--", 2)))
+		if ((ft_strncmp(argv[i], "--", 2)))
 		{
 			node = new_node(ft_atoi(argv[i]));
 			if (!node)
 			{
 				del_stack(lista);
-				return (1);
+				return (0);
 			}
 			add_back(node, lista);
 		}
