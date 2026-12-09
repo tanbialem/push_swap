@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:35 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 15:48:00 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/09 16:29:25 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,9 @@
 
 void	sb(t_stack **lstb, t_bench *bench)
 {
-	t_stack	*temp;
-
-	if (!lstb || !(*lstb) || !((*lstb)->next))
-		return ;
-	temp = (*lstb)->next;
-	(*lstb)->next = temp->next;
-	if (temp->next)
-		temp->next->prev = *lstb;
-	temp->prev = NULL;
-	temp->next = *lstb;
-	(*lstb)->prev = temp;
-	*lstb = temp;
-	ft_printf("sb\n");
+	if (swap(lstb))
+	{
+		bench->nb_sb++;
+		ft_printf("sb\n");
+	}
 }
