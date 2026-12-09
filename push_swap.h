@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:24:56 by jujup            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 17:14:24 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 20:17:47 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 typedef struct s_stack
 {
 	int				value;
-	int				size;
+	int				index;
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }	t_stack;
@@ -75,8 +75,17 @@ double	compute_disorder(t_stack *a);
 int		ft_atoi(const char *str);
 int		check_args(char **argv, int argc);
 void	bubble_sort(t_stack **a, t_bench *bench);
-int	ft_isdigit(int c);
-int	ft_strcmp(char *s1, char *s2);
-int	ft_strncmp(char *s1, char *s2, int n);
+int		ft_isdigit(int c);
+int		ft_strcmp(char *s1, char *s2);
+int		ft_strncmp(char *s1, char *s2, int n);
+void	chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	restore_to_a(t_stack **a, t_stack **b, int size, t_bench *bench);
+void	index_stack(t_stack *a);
+void	bring_to_top(t_stack **a, int pos, int size, t_bench *bench);
+int		find_max_pos(t_stack *b);
+int		find_chunk_pos(t_stack *a, int start, int end);
+int		get_chunk_end(int start, int chunk_size, int size);
+int		get_chunk_count(int size, int chunk_size);
+int		get_chunk_size(int size);
 
 #endif

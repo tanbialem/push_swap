@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:39:57 by jujup            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 20:37:27 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,18 +110,21 @@ static int	fill_stack(int argc, char **argv, t_stack **lista)
 int	main(int argc, char *argv[])
 {
 	t_stack	*lista;
+	t_stack	*listb;
 	t_bench	bench;
 
 	if (argc < 2)
 		return (0);
 	lista = NULL;
+	listb = NULL;
 	if (!fill_stack(argc, argv, &lista))
 		return (1);
 	init_bench(&bench);
 	bench.disorder = compute_disorder(lista);
-	bubble_sort(&lista, &bench);
+	chunk_sort(&lista, &listb, &bench);
 	if (has_bench(argc, argv))
 		print_bench(&bench);
 	del_stack(&lista);
+	del_stack(&listb);
 	return (0);
 }
