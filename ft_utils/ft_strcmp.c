@@ -7,12 +7,13 @@
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:10:21 by tbiais-l          #+#    #+#             */
 /*   Updated: 2026/12/08 20:46:44 by jujup            ###   ########.fr       */
+
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	ft_strcmp(const char *s1, const char *s2)
+int	ft_strcmp(char *s1, char *s2)
 {
 	while (*s1 && (*s1 == *s2))
 	{
