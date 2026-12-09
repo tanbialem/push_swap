@@ -6,13 +6,13 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/09 16:28:51 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 16:29:44 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 16:37:08 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	free_stack(t_stack **lst)
+void	del_stack(t_stack **lst)
 {
 	t_stack	*tmp;
 
