@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 15:17:51 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
+/*   Updated: 2026/12/09 16:39:57 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,28 +84,44 @@ int	check_args(char **argv, int argc)
 	return (1);
 }
 
-int	main(int argc, char *argv[])
+static int	fill_stack(int argc, char **argv, t_stack **lista)
 {
-	t_stack	*lista;
 	t_stack	*node;
 	int		i;
 
-	if (argc < 2 || !argv[1] || !check_args(argv, argc))
-		return (0);
-	lista = NULL;
 	i = 1;
 	while (i < argc)
 	{
-		node = new_node(ft_atoi(argv[i]));
-		if (!node)
+		if ((ft_strncmp(argv[i], "--", 2)))
 		{
-			free_stack(&lista);
-			return (1);
+			node = new_node(ft_atoi(argv[i]));
+			if (!node)
+			{
+				del_stack(lista);
+				return (0);
+			}
+			add_back(node, lista);
 		}
-		add_back(node, &lista);
 		i++;
 	}
-	bubble_sort(&lista);
-	free_stack(&lista);
+	return (1);
+}
+
+int	main(int argc, char *argv[])
+{
+	t_stack	*lista;
+	t_bench	bench;
+
+	if (argc < 2)
+		return (0);
+	lista = NULL;
+	if (!fill_stack(argc, argv, &lista))
+		return (1);
+	init_bench(&bench);
+	bench.disorder = compute_disorder(lista);
+	bubble_sort(&lista, &bench);
+	if (has_bench(argc, argv))
+		print_bench(&bench);
+	del_stack(&lista);
 	return (0);
 }
