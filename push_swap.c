@@ -6,19 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/09 17:50:19 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 17:53:03 by username        ###   ########.fr        */
-/*                                                                            */
-/* ************************************************************************** */
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.c                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 17:52:29 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 17:55:58 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,13 +111,12 @@ int	main(int argc, char *argv[])
 {
 	t_stack	**lista;
 	t_bench	bench;
-	int		i;
 	int		flag;
 
 	if (argc < 2 || !argv[1] || !check_args(argv, argc))
 		return (0);
 	lista = NULL;
-	if (!fill_stack(argc, argv, &lista))
+	if (!make_lst(argc, argv, &lista))
 		return (1);
 	init_bench(&bench);
 	bench.disorder = compute_disorder(lista);
