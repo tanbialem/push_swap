@@ -6,14 +6,18 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 18:37:39 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/08 20:46:55 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rrb(t_stack **lst)
+void	rrb(t_stack **lstb, t_bench *bench)
 {
-	if (reverse_rotate(lst))
+	if (reverse_rotate(lstb))
+	{
+		bench->nb_rrb++;
 		ft_printf("rrb\n");
+	}
 }
+

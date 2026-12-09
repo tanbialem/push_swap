@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct_utils2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:04:58 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 12:24:04 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:05:21 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,18 +65,4 @@ void	print_lst(t_stack **lst)
 		temp = temp->next;
 	}
 	ft_printf("\n");
-}
-
-void	free_stack(t_stack **lst)
-{
-	t_stack	*tmp;
-
-	if (!lst)
-		return ;
-	while (*lst)
-	{
-		tmp = (*lst)->next;
-		del_node(*lst);
-		*lst = tmp;
-	}
 }
