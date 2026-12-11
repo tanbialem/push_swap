@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/11 10:08:19 by jquer            ###   ########.fr       */
+/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/11 13:38:30 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,14 +70,17 @@ int	check_args(char **argv, int argc)
 	i = 1;
 	while (i < argc)
 	{
-		j = 0;
-		if (argv[i][j] == '-' || argv[i][j] == '+')
-			j++;
-		while (argv[i][j])
+		if (!(ft_strncmp(argv[i], "--", 2)))
 		{
-			if (!ft_isdigit(argv[i][j]))
-				return (0);
-			j++;
+			j = 0;
+			if (argv[i][j] == '-' || argv[i][j] == '+')
+				j++;
+			while (argv[i][j])
+			{
+				if (!ft_isdigit(argv[i][j]))
+					return (0);
+				j++;
+			}
 		}
 		i++;
 	}
@@ -121,12 +124,15 @@ int	main(int argc, char *argv[])
 	listb = NULL;
 	if (!make_lst(argc, argv, &lista))
 		return (1);
-	init_bench(&bench);
-	bench.disorder = compute_disorder(lista);
-	chunk_sort(&lista, &listb, &bench);
-	if (has_bench(argc, argv))
-		print_bench(&bench);
-	print_lst(&lista);
+	if (compute_disorder(lista) != 0.0)
+	{
+		init_bench(&bench);
+		bench.disorder = compute_disorder(lista);
+		chunk_sort(&lista, &listb, &bench);
+		if (has_bench(argc, argv))
+			print_bench(&bench);
+		print_lst(&lista);
+	}
 	del_stack(&lista);
 	del_stack(&listb);
 	return (0);

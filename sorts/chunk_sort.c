@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   chunk_sort.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/09 18:48:16 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 20:37:15 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 18:48:16 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/11 13:52:52 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,8 @@ void	bring_to_top(t_stack **a, int pos, int size, t_bench *bench)
 	}
 }
 
-static void	push_chunk_to_b(t_stack **a, t_stack **b, int bounds[2], t_bench *bench)
+static void	push_chunk_to_b(t_stack **a, t_stack **b, \
+	int bounds[2], t_bench *bench)
 {
 	t_stack	*current;
 	int		size;
@@ -61,7 +62,8 @@ static void	push_chunk_to_b(t_stack **a, t_stack **b, int bounds[2], t_bench *be
 	}
 }
 
-static void	push_all_chunks_to_b(t_stack **a, t_stack **b, int size, t_bench *bench)
+static	void	push_all_chunks_to_b(t_stack **a, t_stack **b, \
+	int size, t_bench *bench)
 {
 	int	chunk_size;
 	int	chunk_count;

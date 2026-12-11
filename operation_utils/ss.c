@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ss.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:38 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:30:27 by jujup            ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:38 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/11 13:50:19 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,3 @@ void	ss(t_stack **lsta, t_stack **lstb, t_bench *bench)
 		ft_printf("ss\n");
 	}
 }
-
