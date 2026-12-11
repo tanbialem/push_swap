@@ -14,12 +14,17 @@ SOURCES = push_swap.c bench.c bench_print.c \
 	operation_utils/ss.c \
     struct/struct_utils.c\
 	struct/struct_utils2.c \
+	struct/struct_utils3.c\
 	ft_utils/ft_strcmp.c \
 	ft_utils/ft_strncmp.c \
-	sorts/bubble_sort.c \
 	ft_utils/ft_isdigit.c \
-	struct/struct_utils3.c \
-	flags/flag_checker.c
+	sorts/bubble_sort.c \
+	sorts/chunk_sort.c\
+	sorts/chunk_utils.c\
+	sorts/index_stack.c\
+	sorts/chunk_restore.c
+	
+	
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap
 FT_PRINTF_DIR = ft_printf

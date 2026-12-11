@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   struct_utils.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:47:04 by jujup            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   struct_utils.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/27 11:28:16 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 20:37:20 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,11 @@ t_stack	*new_node(int value)
 	t_stack	*node;
 
 	node = malloc(sizeof(t_stack));
+	if (!node)
+		return (NULL);
 	node->next = NULL;
 	node->prev = NULL;
+	node->index = 0;
 	node->value = value;
 	return (node);
 }
