@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/11 09:54:28 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/11 10:08:19 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 	i = 1;
 	while (i < argc)
 	{
-		if (!(ft_strncmp(argv[i], "--", 2)))
+		if ((ft_strncmp(argv[i], "--", 2)))
 		{
 			node = new_node(ft_atoi(argv[i]));
 			if (!node)
