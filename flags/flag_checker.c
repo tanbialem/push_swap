@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/11 13:59:09 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:55:37 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	flag_checker(int argc, char **argv)
 	return (0);
 }
 
-void	choose_algorithm(int flag, t_stack **a)
+void	choose_algorithm(int flag, t_stack **a, t_stack )
 {
 	if (flag == 0)
 		adaptative_sort(a, NULL);
