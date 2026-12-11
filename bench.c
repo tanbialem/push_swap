@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   bench.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 15:16:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:52:08 by jujup            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   bench.c                                           :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/08 15:16:25 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 17:30:04 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,20 @@ void	init_bench(t_bench *bench)
 
 int	total_ops(t_bench *bench)
 {
-	return (bench->nb_sa + bench->nb_sb + bench->nb_ss
-		+bench->nb_pa + bench->nb_pb
-	    +bench->nb_ra + bench->nb_rb + bench->nb_rr
-	    +bench->nb_rra + bench->nb_rrb + bench->nb_rrr);
+	unsigned long long	total;
+
+	total = bench->nb_sa;
+	total += bench->nb_sb;
+	total += bench->nb_ss;
+	total += bench->nb_pa;
+	total += bench->nb_pb;
+	total += bench->nb_ra;
+	total += bench->nb_rb;
+	total += bench->nb_rr;
+	total += bench->nb_rra;
+	total += bench->nb_rrb;
+	total += bench->nb_rrr;
+	return (total);
 }
 
 int	has_bench(int argc, char **argv)
@@ -49,13 +59,4 @@ int	has_bench(int argc, char **argv)
 		i++;
 	}
 	return (0);
-}
-
-int	is_flag(char *arg)
-{
-	return (ft_strcmp(arg, "--bench") == 0
-		|| ft_strcmp(arg, "--simple") == 0
-	|| ft_strcmp(arg, "--medium") == 0
-	|| ft_strcmp(arg, "--complex") == 0
-	|| ft_strcmp(arg, "--adaptive") == 0);
 }
