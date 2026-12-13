@@ -6,7 +6,7 @@
 /*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 17:53:51 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/13 18:14:47 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,5 +88,6 @@ int		get_chunk_end(int start, int chunk_size, int size);
 int		get_chunk_count(int size, int chunk_size);
 int		get_chunk_size(int size);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
+int		is_flag(char *arg);
 
 #endif

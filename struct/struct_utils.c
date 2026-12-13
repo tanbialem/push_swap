@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   struct_utils.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/27 11:28:16 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 20:37:20 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   struct_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 18:11:29 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,6 @@ t_stack	*new_node(int value)
 
 void	del_node(t_stack *node)
 {
-	node->next = NULL;
-	node->prev = NULL;
-	node->value = 0;
-	node = NULL;
 	free(node);
 }
 
