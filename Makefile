@@ -21,8 +21,9 @@ SOURCES = push_swap.c bench.c bench_print.c \
 	sorts/bubble_sort.c \
 	sorts/chunk_sort.c\
 	sorts/chunk_utils.c\
-	sorts/index_stack.c\
-	sorts/chunk_restore.c
+	sorts/chunk_restore.c\
+	sorts/radix_sort.c\
+	flags/flag_checker.c
 	
 	
 OBJS = $(SOURCES:.c=.o)

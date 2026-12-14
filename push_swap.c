@@ -70,7 +70,7 @@ int	check_args(char **argv, int argc)
 	i = 1;
 	while (i < argc)
 	{
-		if (!(ft_strncmp(argv[i], "--", 2)))
+		if (!is_flag(argv[i]))
 		{
 			j = 0;
 			if (argv[i][j] == '-' || argv[i][j] == '+')

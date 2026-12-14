@@ -45,4 +45,25 @@ void	choose_algorithm(int flag, t_stack **a, t_stack )
 		chunk_sort(a, b, t_bench * bench);
 	else if (flag == 3)
 		;
+int	is_flag(char *arg)
+{
+	if (ft_strcmp(arg, "--simple") == 0 || ft_strcmp(arg, "--medium") == 0)
+		return (1);
+	if (ft_strcmp(arg, "--complex") == 0 || ft_strcmp(arg, "--adaptive") == 0)
+		return (1);
+	if (ft_strcmp(arg, "--bench") == 0)
+		return (1);
+	return (0);
 }
+
+// void	choose_algorithm(int flag, t_stack **a)
+// {
+// 	if (flag == 0)
+// 		;
+// 	else if (flag == 1)
+// 		bubble_sort(a, NULL);
+// 	else if (flag == 2)
+// 		;
+// 	else if (flag == 3)
+// 		;
+// }
