@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   flag_checker.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/11 17:55:37 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   flag_checker.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/08 16:46:51 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 11:18:39 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	flag_checker(int argc, char **argv)
 				return (2);
 			if (ft_strcmp(argv[i], "--complex") == 0)
 				return (3);
-			if (ft_strcmp(argv[i], "--bench") == 0)
+			if (ft_strcmp(argv[i], "--adaptive") == 0)
 				return (4);
 		}
 		i++;
@@ -35,16 +35,18 @@ int	flag_checker(int argc, char **argv)
 	return (0);
 }
 
-void	choose_algorithm(int flag, t_stack **a, t_stack )
+void	choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (flag == 0)
-		adaptative_sort(a, NULL);
+		adaptative_sort(a, b, bench);
 	else if (flag == 1)
-		bubble_sort(a, NULL);
+		bubble_sort(a, bench);
 	else if (flag == 2)
-		chunk_sort(a, b, t_bench * bench);
+		chunk_sort(a, b, bench);
 	else if (flag == 3)
-		;
+		radix_sort(a, b, bench);
+}
+
 int	is_flag(char *arg)
 {
 	if (ft_strcmp(arg, "--simple") == 0 || ft_strcmp(arg, "--medium") == 0)

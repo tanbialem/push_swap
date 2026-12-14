@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:48:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/11 13:52:52 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:05:22 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,8 +102,6 @@ void	chunk_sort(t_stack **a, t_stack **b, t_bench *bench)
 	push_all_chunks_to_b(a, b, size, bench);
 	restore_to_a(a, b, size, bench);
 }
-
-#include "../push_swap.h"
 
 void	index_stack(t_stack *a)
 {
