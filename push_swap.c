@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l         #+#    #+#              */
-/*   Updated: 2026/12/14 16:50:29 by tbiais-l        ###   ########.fr        */
+/*   Updated: 2026/12/14 17:28:46 by tbiais-l        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,3 +139,7 @@ int	main(int ac, char *av[])
 	del_stack(&listb);
 	return (0);
 }
+
+// shuf -i 0-9999 -n 500 > args.txt ;
+//  ./push_swap --bench $(cat args.txt) 2> bench.txt
+//   | ./checker_linux $(cat args.txt)
