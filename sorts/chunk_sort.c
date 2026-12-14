@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 18:48:16 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 08:57:08 by jquer            ###   ########.fr       */
+/*   Created: 2026/12/14 12:14:05 by username          #+#    #+#             */
+/*   Updated: 2026/12/14 12:14:32 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,8 @@ void	bring_to_top(t_stack **a, int pos, int size, t_bench *bench)
 	}
 }
 
-static void	push_b(t_stack **a, t_stack **b, int bounds[2], t_bench *bench)
+static void push_chunk_to_b(t_stack * *a, t_stack * *b, \
+	int	bounds[2], t_bench *bench)
 {
 	t_stack	*current;
 	int		size;
@@ -61,7 +62,8 @@ static void	push_b(t_stack **a, t_stack **b, int bounds[2], t_bench *bench)
 	}
 }
 
-static void	push_all_b(t_stack **a, t_stack **b, int size, t_bench *bench)
+static void push_all_chunks_to_b(t_stack * *a, t_stack * *b, \
+	int	size, t_bench *bench)
 {
 	int	chunk_size;
 	int	chunk_count;

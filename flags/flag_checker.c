@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   flag_checker.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 16:46:51 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 18:14:11 by jujup            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   flag_checker.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/08 16:46:51 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 11:18:39 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,24 @@ int	flag_checker(int argc, char **argv)
 				return (2);
 			if (ft_strcmp(argv[i], "--complex") == 0)
 				return (3);
-			if (ft_strcmp(argv[i], "--bench") == 0)
+			if (ft_strcmp(argv[i], "--adaptive") == 0)
 				return (4);
 		}
 		i++;
 	}
 	return (0);
+}
+
+void	choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *bench)
+{
+	if (flag == 0)
+		adaptative_sort(a, b, bench);
+	else if (flag == 1)
+		bubble_sort(a, bench);
+	else if (flag == 2)
+		chunk_sort(a, b, bench);
+	else if (flag == 3)
+		radix_sort(a, b, bench);
 }
 
 int	is_flag(char *arg)
