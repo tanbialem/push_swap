@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 18:48:16 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/14 11:05:22 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   chunk_sort.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/09 18:48:16 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 16:20:31 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ void	bring_to_top(t_stack **a, int pos, int size, t_bench *bench)
 {
 	int	steps;
 
+	bench->strategy = "Medium / O(n√n)";
 	if (pos <= 0)
 		return ;
 	if (pos <= size / 2)
@@ -38,8 +39,7 @@ void	bring_to_top(t_stack **a, int pos, int size, t_bench *bench)
 	}
 }
 
-static void	push_chunk_to_b(t_stack **a, t_stack **b, \
-	int bounds[2], t_bench *bench)
+static void	p_c_to_b(t_stack **a, t_stack **b, int bo[2], t_bench *be)
 {
 	t_stack	*current;
 	int		size;
@@ -52,18 +52,17 @@ static void	push_chunk_to_b(t_stack **a, t_stack **b, \
 		size += 1;
 		current = current->next;
 	}
-	pos = find_chunk_pos(*a, bounds[0], bounds[1]);
+	pos = find_chunk_pos(*a, bo[0], bo[1]);
 	while (pos != -1)
 	{
-		bring_to_top(a, pos, size, bench);
-		pb(a, b, bench);
+		bring_to_top(a, pos, size, be);
+		pb(a, b, be);
 		size -= 1;
-		pos = find_chunk_pos(*a, bounds[0], bounds[1]);
+		pos = find_chunk_pos(*a, bo[0], bo[1]);
 	}
 }
 
-static	void	push_all_chunks_to_b(t_stack **a, t_stack **b, \
-	int size, t_bench *bench)
+static void	p_a_c_t_b(t_stack **a, t_stack **b, int size, t_bench *bench)
 {
 	int	chunk_size;
 	int	chunk_count;
@@ -122,3 +121,6 @@ void	index_stack(t_stack *a)
 		current = current->next;
 	}
 }
+
+// push all chunks to b = p_a_c_t_b
+// push chunk to b = p_c_to_b

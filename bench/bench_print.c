@@ -5,12 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 13:47:37 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/11 13:47:38 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/11 13:47:37 by username          #+#    #+#             */
+/*   Updated: 2026/12/14 13:12:48 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static void	put_str(const char *s)
 {
