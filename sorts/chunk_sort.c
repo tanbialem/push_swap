@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:14:05 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 12:14:32 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/14 12:16:36 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ static void push_all_chunks_to_b(t_stack * *a, t_stack * *b, \
 	{
 		bounds[0] = chunk * chunk_size;
 		bounds[1] = get_chunk_end(bounds[0], chunk_size, size);
-		push_b(a, b, bounds, bench);
+		push_chunk_to_b(a, b, bounds, bench);
 		chunk += 1;
 	}
 }
@@ -99,7 +99,7 @@ void	chunk_sort(t_stack **a, t_stack **b, t_bench *bench)
 		current = current->next;
 	}
 	index_stack(*a);
-	push_all_b(a, b, size, bench);
+	push_all_chunks_to_b(a, b, size, bench);
 	restore_to_a(a, b, size, bench);
 }
 
