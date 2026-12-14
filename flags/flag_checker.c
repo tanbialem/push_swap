@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/11 17:55:37 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/14 10:17:25 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,16 +35,18 @@ int	flag_checker(int argc, char **argv)
 	return (0);
 }
 
-void	choose_algorithm(int flag, t_stack **a, t_stack )
+void	choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (flag == 0)
-		adaptative_sort(a, NULL);
+		adaptative_sort(a, b, bench);
 	else if (flag == 1)
-		bubble_sort(a, NULL);
+		bubble_sort(a, bench);
 	else if (flag == 2)
-		chunk_sort(a, b, t_bench * bench);
+		chunk_sort(a, b, bench);
 	else if (flag == 3)
-		;
+		radix_sort(a, b, bench);
+}
+
 int	is_flag(char *arg)
 {
 	if (ft_strcmp(arg, "--simple") == 0 || ft_strcmp(arg, "--medium") == 0)

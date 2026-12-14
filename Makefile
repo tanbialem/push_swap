@@ -3,27 +3,28 @@ CFLAGS = -Wall -Wextra -Werror
 SOURCES = push_swap.c bench.c bench_print.c \
     operation_utils/pa.c \
 	operation_utils/pb.c \
-    operation_utils/ra.c\
-	operation_utils/rb.c\
+    operation_utils/ra.c \
+	operation_utils/rb.c \
 	operation_utils/rr.c \
-    operation_utils/rra.c\
-	operation_utils/rrb.c\
+    operation_utils/rra.c \
+	operation_utils/rrb.c \
 	operation_utils/rrr.c \
-    operation_utils/sa.c\
-	operation_utils/sb.c\
+    operation_utils/sa.c \
+	operation_utils/sb.c \
 	operation_utils/ss.c \
-    struct/struct_utils.c\
+    struct/struct_utils.c \
 	struct/struct_utils2.c \
 	struct/struct_utils3.c\
 	ft_utils/ft_strcmp.c \
 	ft_utils/ft_strncmp.c \
 	ft_utils/ft_isdigit.c \
 	sorts/bubble_sort.c \
-	sorts/chunk_sort.c\
-	sorts/chunk_utils.c\
-	sorts/chunk_restore.c\
-	sorts/radix_sort.c\
-	flags/flag_checker.c
+	sorts/chunk_sort.c \
+	sorts/chunk_utils.c \
+	sorts/chunk_restore.c \
+	sorts/radix_sort.c \
+	flags/flag_checker.c \
+	sorts/adaptative_sort.c
 	
 	
 OBJS = $(SOURCES:.c=.o)
