@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rrr.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:13:28 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:46:56 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/14 08:47:32 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,3 @@ void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench)
 		ft_printf("rrr\n");
 	}
 }
-

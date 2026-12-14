@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:48:16 by username          #+#    #+#             */
-/*   Updated: 2026/12/11 14:09:48 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/14 08:57:08 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	bring_to_top(t_stack **a, int pos, int size, t_bench *bench)
 	}
 }
 
-static void	push_chunk_to_b(t_stack **a, t_stack **b, int bounds[2], t_bench *bench)
+static void	push_b(t_stack **a, t_stack **b, int bounds[2], t_bench *bench)
 {
 	t_stack	*current;
 	int		size;
@@ -61,7 +61,7 @@ static void	push_chunk_to_b(t_stack **a, t_stack **b, int bounds[2], t_bench *be
 	}
 }
 
-static void	push_all_chunks_to_b(t_stack **a, t_stack **b, int size, t_bench *bench)
+static void	push_all_b(t_stack **a, t_stack **b, int size, t_bench *bench)
 {
 	int	chunk_size;
 	int	chunk_count;
@@ -77,7 +77,7 @@ static void	push_all_chunks_to_b(t_stack **a, t_stack **b, int size, t_bench *be
 	{
 		bounds[0] = chunk * chunk_size;
 		bounds[1] = get_chunk_end(bounds[0], chunk_size, size);
-		push_chunk_to_b(a, b, bounds, bench);
+		push_b(a, b, bounds, bench);
 		chunk += 1;
 	}
 }
@@ -97,11 +97,9 @@ void	chunk_sort(t_stack **a, t_stack **b, t_bench *bench)
 		current = current->next;
 	}
 	index_stack(*a);
-	push_all_chunks_to_b(a, b, size, bench);
+	push_all_b(a, b, size, bench);
 	restore_to_a(a, b, size, bench);
 }
-
-#include "../push_swap.h"
 
 void	index_stack(t_stack *a)
 {
