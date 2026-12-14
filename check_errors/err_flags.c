@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   err_flags.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 16:04:13 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 16:09:14 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   err_flags.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/14 16:04:13 by tbiais-l         #+#    #+#              */
+/*   Updated: 2026/12/14 16:32:22 by tbiais-l        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	is_sort_flag(char *arg)
 	return (0);
 }
 
-int	double_sort_flag(int argc, char **argv)
+int	d_s_f(int argc, char **argv)
 {
 	int	i;
 	int	sort_flag_count;
@@ -38,3 +38,5 @@ int	double_sort_flag(int argc, char **argv)
 		ft_printf("Error\n");
 	return (sort_flag_count > 1);
 }
+
+// double_sort_flag = d_s_f

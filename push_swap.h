@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 16:07:56 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 17:14:24 by tbiais-l         #+#    #+#              */
+/*   Updated: 2026/12/14 16:32:40 by tbiais-l        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,6 @@ int		adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *bench);
 int		flag_checker(int argc, char **argv);
 int		is_sort_flag(char *arg);
-int		double_sort_flag(int argc, char **argv);
+int		d_s_f(int argc, char **argv);
 
 #endif

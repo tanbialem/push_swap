@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/14 16:19:08 by username        ###   ########.fr        */
+/*   Created: 2026/11/26 16:27:25 by tbiais-l         #+#    #+#              */
+/*   Updated: 2026/12/14 16:36:46 by tbiais-l        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,7 @@ int	main(int ac, char *av[])
 	t_stack	*listb;
 	t_bench	bench;
 
-	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 0)
+	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 1)
 		return (0);
 	lista = NULL;
 	listb = NULL;
