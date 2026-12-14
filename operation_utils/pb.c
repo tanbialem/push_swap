@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:13:06 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:46:48 by jujup            ###   ########.fr       */
+/*   Created: 2026/11/30 11:13:06 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/11 13:48:02 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,3 @@ void	pb(t_stack **lsta, t_stack **lstb, t_bench *bench)
 	bench->nb_pb++;
 	ft_printf("pb\n");
 }
-

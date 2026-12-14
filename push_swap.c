@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 18:14:24 by jujup            ###   ########.fr       */
+/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/11 13:38:30 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,11 +124,15 @@ int	main(int argc, char *argv[])
 	listb = NULL;
 	if (!make_lst(argc, argv, &lista))
 		return (1);
-	init_bench(&bench);
-	bench.disorder = compute_disorder(lista);
-	radix_sort(&lista, &listb, &bench);
-	if (has_bench(argc, argv))
-		print_bench(&bench);
+	if (compute_disorder(lista) != 0.0)
+	{
+		init_bench(&bench);
+		bench.disorder = compute_disorder(lista);
+		chunk_sort(&lista, &listb, &bench);
+		if (has_bench(argc, argv))
+			print_bench(&bench);
+		print_lst(&lista);
+	}
 	del_stack(&lista);
 	del_stack(&listb);
 	return (0);

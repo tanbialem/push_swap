@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flag_checker.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 16:46:51 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 18:14:11 by jujup            ###   ########.fr       */
+/*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/11 17:55:37 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,16 @@ int	flag_checker(int argc, char **argv)
 	return (0);
 }
 
+void	choose_algorithm(int flag, t_stack **a, t_stack )
+{
+	if (flag == 0)
+		adaptative_sort(a, NULL);
+	else if (flag == 1)
+		bubble_sort(a, NULL);
+	else if (flag == 2)
+		chunk_sort(a, b, t_bench * bench);
+	else if (flag == 3)
+		;
 int	is_flag(char *arg)
 {
 	if (ft_strcmp(arg, "--simple") == 0 || ft_strcmp(arg, "--medium") == 0)
