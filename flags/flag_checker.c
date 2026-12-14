@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   flag_checker.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 16:46:51 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/14 10:17:25 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   flag_checker.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/08 16:46:51 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 11:18:39 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	flag_checker(int argc, char **argv)
 				return (2);
 			if (ft_strcmp(argv[i], "--complex") == 0)
 				return (3);
-			if (ft_strcmp(argv[i], "--bench") == 0)
+			if (ft_strcmp(argv[i], "--adaptive") == 0)
 				return (4);
 		}
 		i++;

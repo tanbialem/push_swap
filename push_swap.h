@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 10:27:14 by tbiais-l         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 17:14:24 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 11:20:18 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,8 @@ int		get_chunk_end(int start, int chunk_size, int size);
 int		get_chunk_count(int size, int chunk_size);
 int		get_chunk_size(int size);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
-int adaptative_sort(t_stack **a, t_stack **b, t_bench *bench);
+int		adaptative_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *bench);
+int		flag_checker(int argc, char **argv);
 
 #endif

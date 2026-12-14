@@ -1,6 +1,6 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SOURCES = push_swap.c bench.c bench_print.c \
+SOURCES = push_swap.c \
     operation_utils/pa.c \
 	operation_utils/pb.c \
     operation_utils/ra.c \
@@ -24,8 +24,9 @@ SOURCES = push_swap.c bench.c bench_print.c \
 	sorts/chunk_restore.c \
 	sorts/radix_sort.c \
 	flags/flag_checker.c \
-	sorts/adaptative_sort.c
-	
+	sorts/adaptative_sort.c \
+	bench/bench_print.c \
+	bench/bench.c
 	
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap
@@ -41,7 +42,7 @@ $(FT_PRINTF):
 	@make -C $(FT_PRINTF_DIR)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -I$(FT_PRINTF_DIR) -c $< -o $@
+	$(CC) $(CFLAGS) -I. -I$(FT_PRINTF_DIR) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

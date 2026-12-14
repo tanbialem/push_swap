@@ -6,11 +6,11 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/08 15:16:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 17:30:04 by username        ###   ########.fr        */
+/*   Updated: 2026/12/14 11:14:19 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	init_bench(t_bench *bench)
 {
