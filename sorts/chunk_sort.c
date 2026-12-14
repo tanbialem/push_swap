@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   chunk_sort.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/09 18:48:16 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 20:37:15 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 18:48:16 by username          #+#    #+#             */
+/*   Updated: 2026/12/11 14:09:48 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,4 +99,26 @@ void	chunk_sort(t_stack **a, t_stack **b, t_bench *bench)
 	index_stack(*a);
 	push_all_chunks_to_b(a, b, size, bench);
 	restore_to_a(a, b, size, bench);
+}
+
+#include "../push_swap.h"
+
+void	index_stack(t_stack *a)
+{
+	t_stack	*current;
+	t_stack	*compare;
+
+	current = a;
+	while (current)
+	{
+		current->index = 0;
+		compare = a;
+		while (compare)
+		{
+			if (compare->value < current->value)
+				current->index++;
+			compare = compare->next;
+		}
+		current = current->next;
+	}
 }

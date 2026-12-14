@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/11 10:08:19 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/13 18:14:24 by jujup            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,14 +70,17 @@ int	check_args(char **argv, int argc)
 	i = 1;
 	while (i < argc)
 	{
-		j = 0;
-		if (argv[i][j] == '-' || argv[i][j] == '+')
-			j++;
-		while (argv[i][j])
+		if (!is_flag(argv[i]))
 		{
-			if (!ft_isdigit(argv[i][j]))
-				return (0);
-			j++;
+			j = 0;
+			if (argv[i][j] == '-' || argv[i][j] == '+')
+				j++;
+			while (argv[i][j])
+			{
+				if (!ft_isdigit(argv[i][j]))
+					return (0);
+				j++;
+			}
 		}
 		i++;
 	}
@@ -123,10 +126,9 @@ int	main(int argc, char *argv[])
 		return (1);
 	init_bench(&bench);
 	bench.disorder = compute_disorder(lista);
-	chunk_sort(&lista, &listb, &bench);
+	radix_sort(&lista, &listb, &bench);
 	if (has_bench(argc, argv))
 		print_bench(&bench);
-	print_lst(&lista);
 	del_stack(&lista);
 	del_stack(&listb);
 	return (0);
