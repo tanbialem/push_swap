@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:12:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:46:46 by jujup            ###   ########.fr       */
+/*   Updated: 2026/12/14 12:14:35 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,3 @@ void	pa(t_stack **lsta, t_stack **lstb, t_bench *bench)
 	bench->nb_pa++;
 	ft_printf("pa\n");
 }
-

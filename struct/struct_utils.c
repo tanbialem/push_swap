@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 11:28:16 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 20:47:04 by jujup            ###   ########.fr       */
+/*   Created: 2026/11/27 11:28:16 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/15 17:22:40 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,17 @@ t_stack	*new_node(int value)
 	t_stack	*node;
 
 	node = malloc(sizeof(t_stack));
+	if (!node)
+		return (NULL);
 	node->next = NULL;
 	node->prev = NULL;
+	node->index = 0;
 	node->value = value;
 	return (node);
 }
 
 void	del_node(t_stack *node)
 {
-	node->next = NULL;
-	node->prev = NULL;
-	node->value = 0;
-	node = NULL;
 	free(node);
 }
 

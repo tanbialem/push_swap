@@ -1,5 +1,6 @@
 /* ************************************************************************** */
 /*                                                                            */
+<<<<<<< HEAD
 /*                                                       :::      ::::::::    */
 /*   push_swap.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
@@ -7,6 +8,15 @@
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
 /*   Updated: 2026/12/09 19:30:00 by username        ###   ########.fr        */
+=======
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/15 17:52:45 by tbiais-l         ###   ########.fr       */
+>>>>>>> fddbbfea4a8d60900608a0f67f4f1fe67cc667a9
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +49,11 @@ double	compute_disorder(t_stack *a)
 	return ((double) mistakes / (double) total_pairs);
 }
 
-int	ft_atoi(const char *str)
+long long	ft_atoi(const char *str)
 {
-	long	res;
-	int		sign;
-	int		i;
+	long long	res;
+	int			sign;
+	int			i;
 
 	sign = 1;
 	res = 0;
@@ -70,51 +80,63 @@ int	check_args(char **argv, int argc)
 	i = 1;
 	while (i < argc)
 	{
-		j = 0;
-		if (argv[i][j] == '-' || argv[i][j] == '+')
-			j++;
-		while (argv[i][j])
+		if (!is_flag(argv[i]))
 		{
-			if (!ft_isdigit(argv[i][j]))
-				return (0);
-			j++;
+			j = 0;
+			if (argv[i][j] == '-' || argv[i][j] == '+')
+				j++;
+			while (argv[i][j])
+			{
+				if (!(ft_isdigit(argv[i][j])))
+					return (0);
+				j++;
+			}
 		}
 		i++;
 	}
 	return (1);
 }
 
-t_stack	**make_lst(int argc, char **argv, int i)
+int	make_lst(int argc, char **argv, t_stack **lista)
 {
-	t_stack	**lista;
-	t_stack	*node;
+	t_stack		*node;
+	int			i;
+	long long	value;
+	char		**split;
 
-	lista = NULL;
+	*lista = NULL;
+	i = 1;
 	while (i < argc)
 	{
-		if (!(ft_strncmp(argv[i], "--", 2)))
+		if (is_ok_char(argv[i]) || ft_strncmp(argv[i], "--", 2))
 		{
-			node = new_node(ft_atoi(argv[i]));
+			split_args(argv[i], lista);
+			value = ft_atoi(argv[i]);
+			if (!check_limits(value))
+				return (0);
+			node = new_node((int) value);
 			if (!node)
 			{
 				del_stack(lista);
-				return (NULL);
+				*lista = NULL;
+				return (0);
 			}
 			add_back(node, lista);
 		}
 		i++;
 	}
-	return (lista);
+	return (1);
 }
 
-int	main(int argc, char *argv[])
+int	main(int ac, char *av[])
 {
-	t_stack	**lista;
-	int		i;
-	int		flag;
+	t_stack	*lista;
+	t_stack	*listb;
+	t_bench	bench;
 
-	if (argc < 2 || !argv[1] || !check_args(argv, argc))
+	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 1)
 		return (0);
+<<<<<<< HEAD
 	i = 1;
 	lista = make_lst(argc, argv, i);
 	if (!lista)
@@ -123,5 +145,29 @@ int	main(int argc, char *argv[])
 	choose_algorithm(flag, lista);
 	ft_printf("choose_algorithm executed with flag: %d\n", flag);
 	del_stack(lista);
+=======
+	lista = NULL;
+	listb = NULL;
+	if (!make_lst(ac, av, &lista))
+	{
+		del_stack(&lista);
+		ft_printf("Error\n");
+		return (1);
+	}
+	if (not_double_node(&lista) && compute_disorder(lista) != 0.0)
+	{
+		init_bench(&bench);
+		bench.disorder = compute_disorder(lista);
+		choose_algorithm(flag_checker(ac, av), &lista, &listb, &bench);
+		if (has_bench(ac, av))
+			print_bench(&bench);
+	}
+	del_stack(&lista);
+	del_stack(&listb);
+>>>>>>> fddbbfea4a8d60900608a0f67f4f1fe67cc667a9
 	return (0);
 }
+
+// shuf - i 0 - 9999 - n 500 > args.txt;
+// ./push_swap--bench $(cat args.txt) 2 > bench.txt |
+// ./checker_linux $(cat args.txt)
