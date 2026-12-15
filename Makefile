@@ -27,7 +27,9 @@ SOURCES = push_swap.c \
 	sorts/adaptive_sort.c \
 	bench/bench_print.c \
 	bench/bench.c \
-	check_errors/err_flags.c
+	check_errors/err_flags.c \
+	check_errors/not_double_node.c \
+	check_errors/check_limits.c
 	
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap
