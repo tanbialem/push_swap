@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 17:34:51 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 19:30:00 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,8 +117,11 @@ int	main(int argc, char *argv[])
 		return (0);
 	i = 1;
 	lista = make_lst(argc, argv, i);
+	if (!lista)
+		return (0);
 	flag = flag_checker(argc, argv);
 	choose_algorithm(flag, lista);
+	ft_printf("choose_algorithm executed with flag: %d\n", flag);
 	del_stack(lista);
 	return (0);
 }

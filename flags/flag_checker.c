@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/08 16:46:51 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 17:22:37 by username        ###   ########.fr        */
+/*   Updated: 2026/12/09 19:29:44 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	flag_checker(int argc, char **argv)
 void	choose_algorithm(int flag, t_stack **a)
 {
 	if (flag == 0)
-		;
+		adaptative_sort(a, NULL);
 	else if (flag == 1)
 		bubble_sort(a, NULL);
 	else if (flag == 2)

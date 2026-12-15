@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   bubble_sort.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 15:02:50 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 20:47:00 by jujup            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   bubble_sort.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 15:02:50 by username         #+#    #+#              */
+/*   Updated: 2026/12/09 19:33:25 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ static int	is_sorted(t_stack *lst)
 	}
 	return (1);
 }
-
-#include <stdio.h>
 
 void	bubble_sort(t_stack **a, t_bench *bench)
 {
@@ -49,4 +47,3 @@ void	bubble_sort(t_stack **a, t_bench *bench)
 		i++;
 	}
 }
-
