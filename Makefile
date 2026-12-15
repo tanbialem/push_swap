@@ -24,9 +24,10 @@ SOURCES = push_swap.c \
 	sorts/chunk_restore.c \
 	sorts/radix_sort.c \
 	flags/flag_checker.c \
-	sorts/adaptative_sort.c \
+	sorts/adaptive_sort.c \
 	bench/bench_print.c \
-	bench/bench.c
+	bench/bench.c \
+	check_errors/err_flags.c
 	
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap

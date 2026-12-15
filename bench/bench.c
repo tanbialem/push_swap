@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   bench.c                                           :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/08 15:16:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/14 11:14:19 by username        ###   ########.fr        */
+/*   Created: 2026/12/08 15:16:25 by tbiais-l         #+#    #+#              */
+/*   Updated: 2026/12/14 16:48:59 by tbiais-l        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,13 +50,25 @@ int	total_ops(t_bench *bench)
 int	has_bench(int argc, char **argv)
 {
 	int	i;
+	int	tmp;
+	int	double_sort_flag;
 
+	tmp = 0;
+	double_sort_flag = 0;
 	i = 1;
 	while (i < argc)
 	{
 		if (ft_strcmp(argv[i], "--bench") == 0)
-			return (1);
+		{
+			double_sort_flag++;
+			tmp = 1;
+		}
+		if (double_sort_flag > 1)
+		{
+			ft_printf("Error\n");
+			return (0);
+		}
 		i++;
 	}
-	return (0);
+	return (tmp);
 }
