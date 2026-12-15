@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*   By: tbiais-l <tbiais-l@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/14 11:18:55 by username        ###   ########.fr        */
+/*   Created: 2026/11/26 16:27:25 by tbiais-l         #+#    #+#              */
+/*   Updated: 2026/12/14 17:28:46 by tbiais-l        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,24 +112,26 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 	return (1);
 }
 
-int	main(int argc, char *argv[])
+int	main(int ac, char *av[])
 {
 	t_stack	*lista;
 	t_stack	*listb;
 	t_bench	bench;
 
-	if (argc < 2 || !argv[1] || !check_args(argv, argc))
+	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 1)
+		return (0);
+	if (!has_bench(ac, av))
 		return (0);
 	lista = NULL;
 	listb = NULL;
-	if (!make_lst(argc, argv, &lista))
+	if (!make_lst(ac, av, &lista))
 		return (1);
 	if (compute_disorder(lista) != 0.0)
 	{
 		init_bench(&bench);
 		bench.disorder = compute_disorder(lista);
-		choose_algorithm(flag_checker(argc, argv), &lista, &listb, &bench);
-		if (has_bench(argc, argv))
+		choose_algorithm(flag_checker(ac, av), &lista, &listb, &bench);
+		if (has_bench(ac, av))
 			print_bench(&bench);
 		print_lst(&lista);
 	}
@@ -137,3 +139,7 @@ int	main(int argc, char *argv[])
 	del_stack(&listb);
 	return (0);
 }
+
+// shuf -i 0-9999 -n 500 > args.txt ;
+//  ./push_swap --bench $(cat args.txt) 2> bench.txt
+//   | ./checker_linux $(cat args.txt)
