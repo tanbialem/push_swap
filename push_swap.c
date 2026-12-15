@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/15 17:41:43 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:52:45 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,13 +92,15 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 	t_stack		*node;
 	int			i;
 	long long	value;
+	char		**split;
 
 	*lista = NULL;
 	i = 1;
 	while (i < argc)
 	{
-		if (ft_strncmp(argv[i], "--", 2))
+		if (is_ok_char(argv[i]) || ft_strncmp(argv[i], "--", 2))
 		{
+			split_args(argv[i], lista);
 			value = ft_atoi(argv[i]);
 			if (!check_limits(value))
 				return (0);
