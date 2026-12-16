@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/15 10:19:51 by jquer            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
+/*   Updated: 2026/12/16 12:32:08 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 	i = 1;
 	while (i < argc)
 	{
-		if ((ft_strncmp(argv[i], "--", 2)))
+		if (ft_strncmp(argv[i], "--", 2))
 		{
 			node = new_node(ft_atoi(argv[i]));
 			if (!node)
@@ -120,8 +120,6 @@ int	main(int ac, char *av[])
 
 	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 1)
 		return (0);
-	if (!has_bench(ac, av))
-		return (0);
 	lista = NULL;
 	listb = NULL;
 	if (!make_lst(ac, av, &lista))
@@ -133,13 +131,12 @@ int	main(int ac, char *av[])
 		choose_algorithm(flag_checker(ac, av), &lista, &listb, &bench);
 		if (has_bench(ac, av))
 			print_bench(&bench);
-		print_lst(&lista);
 	}
 	del_stack(&lista);
 	del_stack(&listb);
 	return (0);
 }
 
-// shuf -i 0-9999 -n 500 > args.txt ;
-//  ./push_swap --bench $(cat args.txt) 2> bench.txt
-//   | ./checker_linux $(cat args.txt)
+// shuf - i 0 - 9999 - n 500 > args.txt;
+// ./push_swap--bench $(cat args.txt) 2 > bench.txt |
+// ./checker_linux $(cat args.txt)
