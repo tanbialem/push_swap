@@ -1,14 +1,5 @@
 /* ************************************************************************** */
 /*                                                                            */
-<<<<<<< HEAD
-/*                                                       :::      ::::::::    */
-/*   flag_checker.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/08 16:46:51 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 19:29:44 by username        ###   ########.fr        */
-=======
 /*                                                        :::      ::::::::   */
 /*   flag_checker.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
@@ -16,7 +7,6 @@
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:46:51 by username          #+#    #+#             */
 /*   Updated: 2026/12/14 16:03:39 by tbiais-l         ###   ########.fr       */
->>>>>>> fddbbfea4a8d60900608a0f67f4f1fe67cc667a9
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +38,7 @@ int	flag_checker(int argc, char **argv)
 void	choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (flag == 0)
-<<<<<<< HEAD
-		adaptative_sort(a, NULL);
-=======
 		adaptive_sort(a, b, bench);
->>>>>>> fddbbfea4a8d60900608a0f67f4f1fe67cc667a9
 	else if (flag == 1)
 		bubble_sort(a, bench);
 	else if (flag == 2)

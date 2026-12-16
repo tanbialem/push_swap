@@ -1,22 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-<<<<<<< HEAD
-/*                                                       :::      ::::::::    */
-/*   push_swap.c                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 16:27:25 by username         #+#    #+#              */
-/*   Updated: 2026/12/09 19:30:00 by username        ###   ########.fr        */
-=======
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/15 17:52:45 by tbiais-l         ###   ########.fr       */
->>>>>>> fddbbfea4a8d60900608a0f67f4f1fe67cc667a9
+/*   Updated: 2026/12/16 08:05:22 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +100,7 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 	{
 		if (is_ok_char(argv[i]) || ft_strncmp(argv[i], "--", 2))
 		{
-			split_args(argv[i], lista);
+			split = split_args(argv[i], lista);
 			value = ft_atoi(argv[i]);
 			if (!check_limits(value))
 				return (0);
@@ -136,16 +126,6 @@ int	main(int ac, char *av[])
 
 	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 1)
 		return (0);
-<<<<<<< HEAD
-	i = 1;
-	lista = make_lst(argc, argv, i);
-	if (!lista)
-		return (0);
-	flag = flag_checker(argc, argv);
-	choose_algorithm(flag, lista);
-	ft_printf("choose_algorithm executed with flag: %d\n", flag);
-	del_stack(lista);
-=======
 	lista = NULL;
 	listb = NULL;
 	if (!make_lst(ac, av, &lista))
@@ -164,7 +144,6 @@ int	main(int ac, char *av[])
 	}
 	del_stack(&lista);
 	del_stack(&listb);
->>>>>>> fddbbfea4a8d60900608a0f67f4f1fe67cc667a9
 	return (0);
 }
 
