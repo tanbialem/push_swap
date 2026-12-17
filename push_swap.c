@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 08:47:34 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 08:21:42 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 		{
 			if (split_args(lista, argv[i]) == 0)
 			{
-				ft_printf("Error\n");
+				print_err();
 				return (0);
 			}
 		}
@@ -121,7 +121,7 @@ int	main(int ac, char *av[])
 	if (!make_lst(ac, av, &lista))
 	{
 		del_stack(&lista);
-		ft_printf("Error\n");
+		print_err();
 		return (1);
 	}
 	if (not_double_node(&lista) && compute_disorder(lista) != 0.0)

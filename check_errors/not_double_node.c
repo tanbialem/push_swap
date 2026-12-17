@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:21:47 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/15 16:56:24 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 08:21:47 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	not_double_node(t_stack **lista)
 		{
 			if (temp1->value == temp2->value)
 			{
-				ft_printf("Error\n");
+				print_err();
 				return (0);
 			}
 			temp2 = temp2->next;

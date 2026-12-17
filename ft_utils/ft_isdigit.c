@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 13:07:59 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 13:26:53 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 08:21:49 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,6 @@ int	ft_isdigit(int c)
 		return (1);
 	if (c == ' ' || c == '\t')
 		return (1);
-	ft_printf("Error\n");
+	print_err();
 	return (0);
 }
