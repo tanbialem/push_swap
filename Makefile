@@ -27,8 +27,13 @@ SOURCES = push_swap.c \
 	sorts/adaptive_sort.c \
 	bench/bench_print.c \
 	bench/bench.c \
-	check_errors/err_flags.c
-	
+	check_errors/err_flags.c \
+	check_errors/not_double_node.c \
+	check_errors/check_limits.c \
+	split_args/is_ok_char.c \
+	split_args/split_args.c \
+	split_args/ft_split.c
+
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap
 FT_PRINTF_DIR = ft_printf
