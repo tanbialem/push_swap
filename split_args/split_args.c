@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:43:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 13:59:56 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:08:16 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,8 @@ int	split_args(t_stack **lista, char *arg)
 		}
 		i++;
 	}
-	i = 0;
 	free_tab(tab);
+	if (!lista)
+		return (0);
 	return (1);
 }

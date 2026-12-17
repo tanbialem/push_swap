@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 09:30:10 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:47:36 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	check_args(char **argv, int argc)
 				j++;
 			while (argv[i][j])
 			{
-				if (!(ft_isdigit(&argv[i][j])))
+				if (!(ft_isdigit(argv[i])))
 					return (0);
 				j++;
 			}
@@ -114,10 +114,10 @@ int	main(int ac, char *av[])
 	t_bench	bench;
 
 	if (ac < 2 || !av[1] || !check_args(av, ac) || d_s_f(ac, av) == 1)
-		return (0);
+		return (print_err(), 0);
 	lista = NULL;
 	listb = NULL;
-	if (!make_lst(ac, av, &lista))
+	if (!make_lst(ac, av, &lista) || !lista)
 	{
 		del_stack(&lista);
 		print_err();
