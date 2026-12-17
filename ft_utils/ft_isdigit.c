@@ -6,20 +6,27 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 13:07:59 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 08:21:49 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 09:30:51 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	ft_isdigit(int c)
+int	ft_isdigit(char *str)
 {
-	if ((c >= '0' && c <= '9'))
-		return (1);
-	if (c == '-' || c == '+')
-		return (1);
-	if (c == ' ' || c == '\t')
-		return (1);
-	print_err();
+	int	i;
+
+	i = 0;
+	if (str[i] == '-' || str[i] == '+')
+		i++;
+	while (str[i])
+	{
+		if ((str[i] >= '0' && str[i] <= '9'))
+			return (1);
+		if (str[i] == '-' || str[i] == '+')
+			return (0);
+		if (str[i] == ' ' || str[i] == '\t')
+			return (1);
+	}
 	return (0);
 }

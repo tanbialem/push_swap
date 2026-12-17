@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 10:12:41 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 13:59:10 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 09:29:17 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,8 @@ int	is_ok_char(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (!is_flag(str))
-		{
-			if (!ft_isdigit(str[i]))
-				return (0);
-		}
+		if (!ft_isdigit(&str[i]))
+			return (0);
 		i++;
 	}
 	return (1);

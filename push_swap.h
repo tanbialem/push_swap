@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 08:21:17 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 09:28:27 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ double		compute_disorder(t_stack *a);
 long long	ft_atoi(const char *str);
 int			check_args(char **argv, int argc);
 void		bubble_sort(t_stack **a, t_bench *bench);
-int			ft_isdigit(int c);
+int			ft_isdigit(char *str);
 int			ft_strcmp(char *s1, char *s2);
 int			ft_strncmp(char *s1, char *s2, int n);
 void		chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
