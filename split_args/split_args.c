@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:43:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 10:08:16 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:20:30 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	split_args(t_stack **lista, char *arg)
 	tab = ft_split(arg);
 	while (tab[i])
 	{
-		if (is_ok_char(tab[i]))
+		if (is_ok_char(*tab))
 		{
 			value = ft_atoi(tab[i]);
 			if (!check_limits(value))
