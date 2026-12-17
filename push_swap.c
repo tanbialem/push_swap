@@ -6,7 +6,7 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/15 14:16:20 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/16 08:47:34 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,11 @@ double	compute_disorder(t_stack *a)
 	return ((double) mistakes / (double) total_pairs);
 }
 
-int	ft_atoi(const char *str)
+long long	ft_atoi(const char *str)
 {
-	long	res;
-	int		sign;
-	int		i;
+	long long	res;
+	int			sign;
+	int			i;
 
 	sign = 1;
 	res = 0;
@@ -77,7 +77,7 @@ int	check_args(char **argv, int argc)
 				j++;
 			while (argv[i][j])
 			{
-				if (!ft_isdigit(argv[i][j]))
+				if (!(ft_isdigit(argv[i][j])))
 					return (0);
 				j++;
 			}
@@ -89,23 +89,19 @@ int	check_args(char **argv, int argc)
 
 int	make_lst(int argc, char **argv, t_stack **lista)
 {
-	t_stack	*node;
-	int		i;
+	int	i;
 
 	*lista = NULL;
 	i = 1;
 	while (i < argc)
 	{
-		if (ft_strncmp(argv[i], "--", 2))
+		if (is_ok_char(argv[i]))
 		{
-			node = new_node(ft_atoi(argv[i]));
-			if (!node)
+			if (split_args(lista, argv[i]) == 0)
 			{
-				del_stack(lista);
-				*lista = NULL;
+				ft_printf("Error\n");
 				return (0);
 			}
-			add_back(node, lista);
 		}
 		i++;
 	}
@@ -123,8 +119,12 @@ int	main(int ac, char *av[])
 	lista = NULL;
 	listb = NULL;
 	if (!make_lst(ac, av, &lista))
+	{
+		del_stack(&lista);
+		ft_printf("Error\n");
 		return (1);
-	if (compute_disorder(lista) != 0.0)
+	}
+	if (not_double_node(&lista) && compute_disorder(lista) != 0.0)
 	{
 		init_bench(&bench);
 		bench.disorder = compute_disorder(lista);

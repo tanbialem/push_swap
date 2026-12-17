@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jujup <jujup@student.42.fr>                +#+  +:+       +#+        */
+/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 15:30:52 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/08 20:46:42 by jujup            ###   ########.fr       */
+/*   Created: 2026/12/16 13:07:59 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/16 13:26:53 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,11 @@
 int	ft_isdigit(int c)
 {
 	if ((c >= '0' && c <= '9'))
-	{
 		return (1);
-	}
+	if (c == '-' || c == '+')
+		return (1);
+	if (c == ' ' || c == '\t')
+		return (1);
+	ft_printf("Error\n");
 	return (0);
 }

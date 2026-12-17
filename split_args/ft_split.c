@@ -6,25 +6,25 @@
 /*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:20:00 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/15 10:21:41 by tbiais-l         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:21:32 by tbiais-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	count_words(char const *str, char c)
+static int	count_words(char const *str)
 {
 	int	count;
 
 	count = 0;
 	while (*str)
 	{
-		while (*str && *str == c)
+		while (*str && (*str == ' ' || *str == '\t'))
 			str++;
-		if (*str && *str != c)
+		if (*str && (*str != ' ' && *str != '\t'))
 		{
 			count++;
-			while (*str && *str != c)
+			while (*str && *str != ' ' && *str != '\t')
 				str++;
 		}
 	}
@@ -41,19 +41,19 @@ static void	free_words(char **arr, int count)
 	free(arr);
 }
 
-static char	*malloc_word(char const *str, char c)
+static char	*malloc_word(char const *str)
 {
 	char	*word;
 	int		i;
 
 	i = 0;
-	while (str[i] && str[i] != c)
+	while (str[i] && (str[i] != ' ' && str[i] != '\t'))
 		i++;
 	word = malloc(sizeof(char) * (i + 1));
 	if (!word)
 		return (NULL);
 	i = 0;
-	while (str[i] && str[i] != c)
+	while (str[i] && (str[i] != ' ' && str[i] != '\t'))
 	{
 		word[i] = str[i];
 		i++;
@@ -62,25 +62,25 @@ static char	*malloc_word(char const *str, char c)
 	return (word);
 }
 
-static int	fill_words(char const *str, char c, char **arr)
+static int	fill_words(char const *str, char **arr)
 {
 	int	i;
 
 	i = 0;
 	while (*str)
 	{
-		while (*str && *str == c)
+		while (*str && (*str == ' ' || *str == '\t'))
 			str++;
-		if (*str && *str != c)
+		if (*str && (*str != ' ' && *str != '\t'))
 		{
-			arr[i] = malloc_word(str, c);
+			arr[i] = malloc_word(str);
 			if (!arr[i])
 			{
 				free_words(arr, i);
 				return (0);
 			}
 			i++;
-			while (*str && *str != c)
+			while (*str && (*str != ' ' && *str != '\t'))
 				str++;
 		}
 	}
@@ -88,16 +88,16 @@ static int	fill_words(char const *str, char c, char **arr)
 	return (1);
 }
 
-char	**ft_split(char const *str, char c)
+char	**ft_split(char *str)
 {
 	char	**arr;
 
 	if (!str)
 		return (NULL);
-	arr = malloc(sizeof(char *) * (count_words(str, c) + 1));
+	arr = malloc(sizeof(char *) * (count_words(str) + 1));
 	if (!arr)
 		return (NULL);
-	if (!fill_words(str, c, arr))
+	if (!fill_words(str, arr))
 		return (NULL);
 	return (arr);
 }
