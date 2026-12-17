@@ -3,14 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   not_double_node.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 16:21:47 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/15 16:56:24 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/15 16:21:47 by username          #+#    #+#             */
+/*   Updated: 2026/12/16 14:28:46 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+void	ft_print_error(void)
+{
+	write(2, "Error\n", 6);
+}
 
 int	not_double_node(t_stack **lista)
 {
@@ -25,7 +30,7 @@ int	not_double_node(t_stack **lista)
 		{
 			if (temp1->value == temp2->value)
 			{
-				ft_printf("Error\n");
+				ft_print_error();
 				return (0);
 			}
 			temp2 = temp2->next;

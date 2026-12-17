@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 08:47:34 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
+/*   Updated: 2026/12/16 14:37:09 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,10 +98,7 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 		if (is_ok_char(argv[i]))
 		{
 			if (split_args(lista, argv[i]) == 0)
-			{
-				ft_printf("Error\n");
 				return (0);
-			}
 		}
 		i++;
 	}
@@ -121,7 +118,7 @@ int	main(int ac, char *av[])
 	if (!make_lst(ac, av, &lista))
 	{
 		del_stack(&lista);
-		ft_printf("Error\n");
+		ft_print_error();
 		return (1);
 	}
 	if (not_double_node(&lista) && compute_disorder(lista) != 0.0)

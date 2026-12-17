@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 13:14:11 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
+/*   Updated: 2026/12/16 14:30:22 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,5 +99,6 @@ int			check_limits(long long value);
 int			split_args(t_stack **lista, char *arg);
 int			is_ok_char(char *str);
 char		**ft_split(char *str);
+void		ft_print_error(void);
 
 #endif
