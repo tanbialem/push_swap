@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 17:43:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 12:20:30 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/15 17:43:25 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 15:05:44 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,20 +43,20 @@ int	split_args(t_stack **lista, char *arg)
 	if (!arg)
 		return (0);
 	tab = ft_split(arg);
+	if (!tab)
+		return (0);
 	while (tab[i])
 	{
-		if (is_ok_char(*tab))
+		value = ft_atoi(tab[i]);
+		node = new_node((int) value);
+		if (!check_limits(value) || !node)
 		{
-			value = ft_atoi(tab[i]);
-			if (!check_limits(value))
-				return (return_n_free(tab, lista));
-			node = new_node((int) value);
-			add_back(node, lista);
+			del_node(node);
+			return (return_n_free(tab, lista));
 		}
+		add_back(node, lista);
 		i++;
 	}
 	free_tab(tab);
-	if (!lista)
-		return (0);
 	return (1);
 }

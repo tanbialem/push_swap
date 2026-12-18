@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:16:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/18 10:27:57 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/18 15:04:49 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,10 +64,7 @@ int	has_bench(int argc, char **argv)
 			tmp = 1;
 		}
 		if (double_sort_flag > 1)
-		{
-			print_err();
-			return (0);
-		}
+			return (-1);
 		i++;
 	}
 	return (tmp);
