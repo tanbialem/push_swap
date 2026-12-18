@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 16:27:25 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 08:47:34 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 10:26:47 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	check_args(char **argv, int argc)
 				j++;
 			while (argv[i][j])
 			{
-				if (!(ft_isdigit(argv[i][j])))
+				if (!(ft_isdigit(argv[i])))
 					return (0);
 				j++;
 			}
@@ -99,7 +99,6 @@ int	make_lst(int argc, char **argv, t_stack **lista)
 		{
 			if (split_args(lista, argv[i]) == 0)
 			{
-				ft_printf("Error\n");
 				return (0);
 			}
 		}
@@ -118,10 +117,10 @@ int	main(int ac, char *av[])
 		return (0);
 	lista = NULL;
 	listb = NULL;
-	if (!make_lst(ac, av, &lista))
+	if (!make_lst(ac, av, &lista) || !lista)
 	{
 		del_stack(&lista);
-		ft_printf("Error\n");
+		print_err();
 		return (1);
 	}
 	if (not_double_node(&lista) && compute_disorder(lista) != 0.0)

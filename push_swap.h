@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/16 13:14:11 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 10:30:20 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ double		compute_disorder(t_stack *a);
 long long	ft_atoi(const char *str);
 int			check_args(char **argv, int argc);
 void		bubble_sort(t_stack **a, t_bench *bench);
-int			ft_isdigit(int c);
+int			ft_isdigit(char *str);
 int			ft_strcmp(char *s1, char *s2);
 int			ft_strncmp(char *s1, char *s2, int n);
 void		chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
@@ -99,5 +99,7 @@ int			check_limits(long long value);
 int			split_args(t_stack **lista, char *arg);
 int			is_ok_char(char *str);
 char		**ft_split(char *str);
+void		ft_print_error(void);
+void		print_err(void);
 
 #endif
