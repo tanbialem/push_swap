@@ -32,7 +32,8 @@ SOURCES = push_swap.c \
 	check_errors/check_limits.c \
 	split_args/is_ok_char.c \
 	split_args/split_args.c \
-	split_args/ft_split.c
+	split_args/ft_split.c \
+	check_errors/print_err.c
 
 OBJS = $(SOURCES:.c=.o)
 NAME = push_swap

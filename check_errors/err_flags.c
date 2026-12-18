@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:04:13 by username          #+#    #+#             */
-/*   Updated: 2026/12/16 14:37:09 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/18 10:28:39 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	d_s_f(int argc, char **argv)
 		i++;
 	}
 	if (sort_flag_count > 1)
-		ft_print_error();
+		print_err();
 	return (sort_flag_count > 1);
 }
 

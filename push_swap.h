@@ -5,8 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
+<<<<<<< HEAD
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
 /*   Updated: 2026/12/16 14:30:22 by jquer            ###   ########.fr       */
+=======
+/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
+/*   Updated: 2026/12/17 12:13:25 by tbiais-l         ###   ########.fr       */
+>>>>>>> 2866c90234676b50fa0a1c8341ec38e29ffe880c
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +81,7 @@ double		compute_disorder(t_stack *a);
 long long	ft_atoi(const char *str);
 int			check_args(char **argv, int argc);
 void		bubble_sort(t_stack **a, t_bench *bench);
-int			ft_isdigit(int c);
+int			ft_isdigit(char *str);
 int			ft_strcmp(char *s1, char *s2);
 int			ft_strncmp(char *s1, char *s2, int n);
 void		chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
@@ -99,6 +104,10 @@ int			check_limits(long long value);
 int			split_args(t_stack **lista, char *arg);
 int			is_ok_char(char *str);
 char		**ft_split(char *str);
+<<<<<<< HEAD
 void		ft_print_error(void);
+=======
+void		print_err(void);
+>>>>>>> 2866c90234676b50fa0a1c8341ec38e29ffe880c
 
 #endif
