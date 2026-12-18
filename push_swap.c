@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/18 10:26:47 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/18 15:06:41 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,8 @@ long long	ft_atoi(const char *str)
 		i++;
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		res = (res * 10) + str[i] - '0';
+		if (res <= 2147483648)
+			res = (res * 10) + str[i] - '0';
 		i++;
 	}
 	return (res * sign);
@@ -78,7 +79,10 @@ int	check_args(char **argv, int argc)
 			while (argv[i][j])
 			{
 				if (!(ft_isdigit(argv[i])))
+				{
+					print_err();
 					return (0);
+				}
 				j++;
 			}
 		}
