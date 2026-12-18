@@ -170,16 +170,13 @@ Stacks are implemented as **doubly linked lists** (`t_stack` with `value`, `inde
  
 ### References
  
-* [Big-O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
 * [Sorting algorithm — Wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm)
-* [Radix sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
-* [Bubble sort — Wikipedia](https://en.wikipedia.org/wiki/Bubble_sort)
-* [Inversion (discrete mathematics) — Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)) (basis of the disorder metric)
+* [Radix sort — geeksforgeeks](https://www.geeksforgeeks.org/dsa/radix-sort/)
+* [Bubble sort — geeksforgeeks](https://www.geeksforgeeks.org/c/c-bubble-sort/)
 * The push_swap subject (v1.2) from the 42 curriculum
  
 ### Use of AI
+
  
-<!-- TODO: complete with how you really used AI (tasks + parts of the project), this is required by the subject. -->
- 
-* AI (Claude) was used to **draft this README** from the source code, and to run the benchmarks reported in the *Performance* section. The content was then reviewed by both learners.
+* AI was used to make a part of the readme, and to explain how some of the algorithm works. The content was then reviewed by both learners.
  
