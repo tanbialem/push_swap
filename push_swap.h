@@ -5,13 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-<<<<<<< HEAD
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/16 14:30:22 by jquer            ###   ########.fr       */
-=======
-/*   Created: 2026/11/26 17:14:24 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 12:13:25 by tbiais-l         ###   ########.fr       */
->>>>>>> 2866c90234676b50fa0a1c8341ec38e29ffe880c
+/*   Updated: 2026/12/18 10:30:20 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,10 +99,7 @@ int			check_limits(long long value);
 int			split_args(t_stack **lista, char *arg);
 int			is_ok_char(char *str);
 char		**ft_split(char *str);
-<<<<<<< HEAD
 void		ft_print_error(void);
-=======
 void		print_err(void);
->>>>>>> 2866c90234676b50fa0a1c8341ec38e29ffe880c
 
 #endif
