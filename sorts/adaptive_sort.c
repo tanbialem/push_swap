@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 10:01:30 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 10:55:00 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/14 10:01:30 by username          #+#    #+#             */
+/*   Updated: 2026/12/22 08:58:19 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,15 +23,10 @@ static int	is_sorted(t_stack *lst)
 	return (1);
 }
 
-int	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
+static void	sort_by_disorder(t_stack **a, t_stack **b, t_bench *bench)
 {
 	double	disorder;
 
-	if (is_sorted(*a))
-	{
-		bench->strategy = "Adaptive / already sorted (O(n))";
-		return (1);
-	}
 	disorder = compute_disorder(*a);
 	if (disorder < 0.2)
 	{
@@ -48,5 +43,21 @@ int	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
 		radix_sort(a, b, bench);
 		bench->strategy = "Adaptive -> Complex / O(n log n)";
 	}
+}
+
+int	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
+{
+	if (is_sorted(*a))
+	{
+		bench->strategy = "Adaptive / already sorted (O(n))";
+		return (1);
+	}
+	if (struct_len(a) <= 5)
+	{
+		small_sort(a, b, bench);
+		bench->strategy = "Adaptive -> Small stack (n <= 5) / O(1)";
+		return (1);
+	}
+	sort_by_disorder(a, b, bench);
 	return (1);
 }

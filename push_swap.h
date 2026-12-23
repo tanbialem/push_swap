@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:14:24 by username          #+#    #+#             */
-/*   Updated: 2026/12/18 10:35:45 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/22 08:54:40 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ int			get_chunk_end(int start, int chunk_size, int size);
 int			get_chunk_count(int size, int chunk_size);
 int			get_chunk_size(int size);
 void		radix_sort(t_stack **a, t_stack **b, t_bench *bench);
+void		small_sort(t_stack **a, t_stack **b, t_bench *bench);
 int			adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		choose_algorithm(int flag, t_stack **a, t_stack **b, t_bench *be);
 int			flag_checker(int argc, char **argv);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   is_ok_char.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tbiais-l <tbiais-l@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 10:12:41 by tbiais-l          #+#    #+#             */
-/*   Updated: 2026/12/17 12:13:30 by tbiais-l         ###   ########.fr       */
+/*   Created: 2026/12/16 10:12:41 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 15:19:45 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,5 @@
 
 int	is_ok_char(char *str)
 {
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (!ft_isdigit(str))
-		{
-			return (0);
-		}
-		i++;
-	}
-	return (1);
+	return (ft_isdigit(str));
 }
