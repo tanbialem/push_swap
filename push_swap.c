@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:27:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/18 15:06:41 by jquer            ###   ########.fr       */
+/*   Updated: 2026/12/18 15:18:29 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,25 +66,14 @@ long long	ft_atoi(const char *str)
 int	check_args(char **argv, int argc)
 {
 	int	i;
-	int	j;
 
 	i = 1;
 	while (i < argc)
 	{
-		if (!is_flag(argv[i]))
+		if (!is_flag(argv[i]) && !ft_isdigit(argv[i]))
 		{
-			j = 0;
-			if (argv[i][j] == '-' || argv[i][j] == '+')
-				j++;
-			while (argv[i][j])
-			{
-				if (!(ft_isdigit(argv[i])))
-				{
-					print_err();
-					return (0);
-				}
-				j++;
-			}
+			print_err();
+			return (0);
 		}
 		i++;
 	}

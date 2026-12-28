@@ -23,16 +23,17 @@ SOURCES = push_swap.c \
 	sorts/chunk_utils.c \
 	sorts/chunk_restore.c \
 	sorts/radix_sort.c \
-	flags/flag_checker.c \
 	sorts/adaptive_sort.c \
+	sorts/small_sort.c \
+	flags/flag_checker.c \
 	bench/bench_print.c \
 	bench/bench.c \
-	check_errors/err_flags.c \
-	check_errors/not_double_node.c \
-	check_errors/check_limits.c \
 	split_args/is_ok_char.c \
 	split_args/split_args.c \
 	split_args/ft_split.c \
+	check_errors/err_flags.c \
+	check_errors/not_double_node.c \
+	check_errors/check_limits.c \
 	check_errors/print_err.c
 
 OBJS = $(SOURCES:.c=.o)
